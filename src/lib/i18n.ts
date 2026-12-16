@@ -17,12 +17,10 @@ export const localeFromPath = (pathname: string): Locale => {
     return isLocale(first) && first !== defaultLocale ? first : defaultLocale;
 };
 
-/** Short label used by the language switch. */
-export const localeBadge: Record<Locale, string> = { vi: "VI", en: "EN" };
 export const localeName: Record<Locale, string> = { vi: "Tiếng Việt", en: "English" };
 /** Language names as the reader of each page language says them: localeNameIn[page][content] */
 export const localeNameIn: Record<Locale, Record<Locale, string>> = {
-    vi: { vi: "Tiếng Việt", en: "Tiếng Anh" },
+    vi: { vi: "tiếng Việt", en: "tiếng Anh" },
     en: { vi: "Vietnamese", en: "English" },
 };
 /** Marks a post listed on a page of the other language, so it does not read as a topic: writtenIn[page][content] */
@@ -53,7 +51,6 @@ const messages = {
     closeMenu: { vi: "Đóng menu", en: "Close menu" },
     skipToContent: { vi: "Bỏ qua tới nội dung", en: "Skip to content" },
     filter: { vi: "Lọc theo chủ đề", en: "Filter by topic" },
-    language: { vi: "Ngôn ngữ", en: "Language" },
     breadcrumb: { vi: "Vị trí trang", en: "Breadcrumb" },
     tags: { vi: "Thẻ", en: "Tags" },
     about: { vi: "Giới thiệu", en: "About" },
@@ -73,7 +70,9 @@ const messages = {
     newsletterTitle: { vi: "Bản tin", en: "Newsletter" },
     newsletterBody: { vi: "Bài phân tích hằng tuần, gửi qua email.", en: "A weekly analysis, by email." },
     noTranslation: { vi: "Bài này chưa có bản {lang}", en: "No {lang} version of this post yet" },
-    toggleTheme: { vi: "Đổi giao diện sáng/tối", en: "Toggle light/dark theme" },
+    darkMode: { vi: "Chế độ tối", en: "Dark mode" },
+    lightMode: { vi: "Chế độ sáng", en: "Light mode" },
+    pageNoTranslation: { vi: "trang này chưa có bản {lang}", en: "this page has no {lang} version yet" },
     tagTitle: { vi: "Thẻ: {tag}", en: "Tag: {tag}" },
     categoryPosts: { vi: "Bài trong {name}", en: "Posts in {name}" },
     notFound: { vi: "Không tìm thấy trang", en: "Page not found" },

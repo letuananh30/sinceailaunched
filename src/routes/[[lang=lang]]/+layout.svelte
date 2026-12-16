@@ -43,7 +43,7 @@
          its focus ring is drawn on the button (daisyUI .drawer-button) -->
     <input id="nav-drawer" type="checkbox" class="drawer-toggle lg:hidden" autocomplete="off" aria-label={t(data.lang, "menu")} />
     <div class="drawer-content flex min-h-screen flex-col">
-        <Topbar lang={data.lang} nav={data.nav} {alternates} />
+        <Topbar lang={data.lang} nav={data.nav} />
         <!-- Filled by /js/lang-hint.js when the reader's browser prefers a language this page also exists in.
              It floats over the bottom edge, so appearing after load never pushes the page down. -->
         <div
@@ -59,10 +59,10 @@
         <main id="main" tabindex="-1" class="flex-1 outline-none">
             {@render children()}
         </main>
-        <Footer lang={data.lang} />
+        <Footer lang={data.lang} {alternates} />
     </div>
     <div class="drawer-side z-50">
         <label for="nav-drawer" aria-label={t(data.lang, "closeMenu")} class="drawer-overlay"></label>
-        <MobileNav lang={data.lang} nav={data.nav} {alternates} />
+        <MobileNav lang={data.lang} nav={data.nav} />
     </div>
 </div>
