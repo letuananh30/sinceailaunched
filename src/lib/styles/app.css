@@ -83,10 +83,7 @@ body {
     background-color: var(--color-base-200);
     border-color: transparent;
     box-shadow: none;
-
-    &:hover {
-        background-color: var(--color-base-300);
-    }
+    @apply hover:bg-base-300;
 }
 
 /* Long-form reading: about 70 characters per line, larger type */
