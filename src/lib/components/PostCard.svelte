@@ -1,10 +1,12 @@
 <script lang="ts">
-    import { type Locale, localeNameIn, t } from "#lib/i18n.js";
+    import { type Locale, localeNameIn, t, writtenIn } from "#lib/i18n.js";
     import type { ListItem } from "#lib/types.js";
 
     let { item, lang, size = "md" }: { item: ListItem; lang: Locale; size?: "sm" | "md" | "lead" } = $props();
 
     let foreign = $derived(item.contentLang !== lang);
+    let languageLabel = $derived(writtenIn[lang][item.contentLang]);
+    let leadTakeaways = $derived(size === "lead" && item.takeaways.length > 0);
     // "lead" opens the page and carries the takeaways; "sm" sits beside it with the title only
     const TITLE_SIZE = { sm: "text-lg", md: "text-xl", lead: "text-2xl md:text-4xl" };
     let date = $derived(
@@ -30,8 +32,11 @@
             {item.category.topLabel ? `${item.category.topLabel} › ` : ""}{item.category.label}
         </a>
         {#if foreign}
-            <span title={t(lang, "noTranslation", { lang: localeNameIn[lang][lang] })}>
-                {localeNameIn[lang][item.contentLang]}
+            <span
+                class="text-base-content/80 inline-flex items-center gap-1 font-medium"
+                title={t(lang, "noTranslation", { lang: localeNameIn[lang][lang] })}
+            >
+                <span class="iconify lucide--languages size-3.5" aria-hidden="true"></span>{languageLabel}
             </span>
         {/if}
     </div>
@@ -48,15 +53,18 @@
             {item.summary}
         </p>
     {/if}
-    {#if size === "lead" && item.takeaways.length}
-        <div class="border-primary mt-6 border-s-4 ps-4" lang={item.contentLang}>
-            <p class="text-sm font-semibold">{t(item.contentLang, "takeaways")}</p>
-            <ul class="mt-2 list-disc space-y-1.5 ps-4">
-                {#each item.takeaways as takeaway (takeaway)}<li>{takeaway}</li>{/each}
-            </ul>
+    {#if leadTakeaways}
+        <!-- Pushed down to sit with the date, so a card stretched by its row keeps no hole above the date -->
+        <div class="mt-auto pt-6">
+            <div class="border-primary border-s-4 ps-4" lang={item.contentLang}>
+                <p class="text-sm font-semibold">{t(item.contentLang, "takeaways")}</p>
+                <ul class="mt-2 list-disc space-y-1.5 ps-4">
+                    {#each item.takeaways as takeaway (takeaway)}<li>{takeaway}</li>{/each}
+                </ul>
+            </div>
         </div>
     {/if}
-    <p class="text-secondary mt-auto pt-4 text-xs">
+    <p class="text-secondary pt-4 text-xs {leadTakeaways ? '' : 'mt-auto'}">
         <time datetime={item.date}>{date}</time> · {t(lang, "minutesRead", { n: item.readingMinutes })}
     </p>
 </article>

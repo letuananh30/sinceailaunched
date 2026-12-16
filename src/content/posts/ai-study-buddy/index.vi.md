@@ -50,7 +50,9 @@ Hai dòng cuối chậm hơn, mệt hơn. Và đó chính là lý do chúng hi�
 
 Bạn có thể dán nguyên đoạn này vào đầu mỗi buổi học:
 
-> Bạn là gia sư. Không bao giờ đưa lời giải hoàn chỉnh. Mỗi lần chỉ hỏi tôi một câu. Nếu tôi sai, hãy chỉ ra tôi sai ở bước nào và gợi ý, đừng sửa hộ. Cuối buổi, tóm tắt ba điều tôi hay nhầm nhất.
+```prompt
+Bạn là gia sư. Không bao giờ đưa lời giải hoàn chỉnh. Mỗi lần chỉ hỏi tôi một câu. Nếu tôi sai, hãy chỉ ra tôi sai ở bước nào và gợi ý, đừng sửa hộ. Cuối buổi, tóm tắt ba điều tôi hay nhầm nhất.
+```
 
 ### Ba thói quen đi kèm
 

@@ -28,6 +28,11 @@
     jsonLd={data.jsonLd}
     image={data.ogImage} />
 
+<svelte:head>
+    <!-- Copy buttons on prompts and the current section in the contents; plain script, the page has no app JS -->
+    <script src="/js/article.js" defer></script>
+</svelte:head>
+
 <div class="container py-8">
     <Breadcrumbs items={data.breadcrumbs} {lang} />
 
@@ -68,7 +73,9 @@
                 </details>
             {/if}
 
-            <div class="article-body">
+            <div
+                class="article-body"
+                data-copy-texts={JSON.stringify({ copy: t(lang, "copy"), copied: t(lang, "copied"), copyFailed: t(lang, "copyFailed") })}>
                 <!-- eslint-disable-next-line svelte/no-at-html-tags -- rendered from our own Markdown at build time -->
                 {@html post.bodyBefore}
                 {#if post.bodyAfter}
@@ -82,8 +89,9 @@
                 <section class="border-base-300 mt-10 border-t pt-6" aria-labelledby="sources-heading" data-pagefind-ignore>
                     <h2 id="sources-heading" class="text-lg">{t(lang, "sources")}</h2>
                     <ol class="mt-3 list-decimal space-y-2 ps-5 text-sm">
-                        {#each post.sources as source (source.url)}
-                            <li>
+                        {#each post.sources as source, index (source.url)}
+                            <!-- Target of the [n] markers in the body -->
+                            <li id="source-{index + 1}" class="target:bg-primary/25 scroll-mt-24 rounded-sm">
                                 <a href={source.url} class="link-mark" target="_blank" rel="noopener noreferrer">{source.title}</a>
                                 <span class="text-secondary">· {source.publisher}</span>
                             </li>
@@ -101,20 +109,12 @@
                 </div>
             {/if}
 
-            {#if data.next}
-                <section class="mt-10" aria-labelledby="next-heading" data-pagefind-ignore>
-                    <h2 id="next-heading" class="mb-4 text-2xl">{t(lang, "readNext")}</h2>
-                    <PostCard item={data.next} {lang} />
-                </section>
-            {/if}
-
-            <div class="mt-10 empty:hidden"><Newsletter {lang} /></div>
         </article>
 
         <aside class="hidden lg:block">
             <div class="sticky top-24 space-y-6">
                 {#if showToc}
-                    <nav aria-label={t(lang, "toc")}>
+                    <nav aria-label={t(lang, "toc")} data-toc>
                         <p class="text-base-content/60 mb-2 text-xs font-semibold tracking-wide uppercase">{t(lang, "toc")}</p>
                         <ul class="space-y-1.5 text-sm">
                             {#each post.toc as entry (entry.id)}
@@ -130,14 +130,17 @@
         </aside>
     </div>
 
-    {#if data.related.length}
-        <section class="mt-16" aria-labelledby="related-heading">
-            <h2 id="related-heading" class="mb-4 text-xl font-semibold">{t(lang, "related")}</h2>
+    <!-- One place to choose what to read next: posts in the page language first, then the closest in topic -->
+    {#if data.readNext.length}
+        <section class="mt-14" aria-labelledby="next-heading">
+            <h2 id="next-heading" class="mb-6 text-2xl md:text-3xl">{t(lang, "readNext")}</h2>
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {#each data.related as item (item.key)}
+                {#each data.readNext as item (item.key)}
                     <PostCard {item} {lang} />
                 {/each}
             </div>
         </section>
     {/if}
+
+    <div class="mt-14 empty:hidden"><Newsletter {lang} /></div>
 </div>

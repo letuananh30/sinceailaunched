@@ -32,19 +32,19 @@
 </section>
 
 <div class="container space-y-14 py-8">
-    <section aria-labelledby="featured-heading">
-        <h2 id="featured-heading" class="mb-4 text-2xl">{t(lang, "featured")}</h2>
-        <div class="grid gap-4 lg:grid-cols-3">
-            {#if lead}
+    {#if lead}
+        <section aria-labelledby="featured-heading">
+            <h2 id="featured-heading" class="mb-6 text-2xl md:text-3xl">{t(lang, "featured")}</h2>
+            <div class="grid gap-4 lg:grid-cols-3">
                 <div class="lg:col-span-2"><PostCard item={lead} {lang} size="lead" /></div>
-            {/if}
-            <div class="grid gap-4 sm:max-lg:grid-cols-3">
-                {#each others as item (item.key)}
-                    <PostCard {item} {lang} size="sm" />
-                {/each}
+                <div class="grid gap-4 sm:max-lg:grid-cols-3">
+                    {#each others as item (item.key)}
+                        <PostCard {item} {lang} size="sm" />
+                    {/each}
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    {/if}
 
     <section aria-labelledby="latest-heading">
         <h2 id="latest-heading" class="mb-6 text-2xl md:text-3xl">{t(lang, "latest")}</h2>

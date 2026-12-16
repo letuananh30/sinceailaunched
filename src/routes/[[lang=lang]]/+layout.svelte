@@ -32,8 +32,16 @@
     {/if}
 </svelte:head>
 
+<!-- First stop for keyboard users: past the menu, whose panels hold dozens of links -->
+<a
+    href="#main"
+    class="btn btn-neutral fixed start-4 top-3 z-[60] -translate-y-20 focus:translate-y-0"
+    >{t(data.lang, "skipToContent")}</a>
+
 <div class="drawer">
-    <input id="nav-drawer" type="checkbox" class="drawer-toggle" autocomplete="off" aria-label={t(data.lang, "menu")} />
+    <!-- The menu button only exists below lg, so the checkbox it toggles leaves the tab order there too;
+         its focus ring is drawn on the button (daisyUI .drawer-button) -->
+    <input id="nav-drawer" type="checkbox" class="drawer-toggle lg:hidden" autocomplete="off" aria-label={t(data.lang, "menu")} />
     <div class="drawer-content flex min-h-screen flex-col">
         <Topbar lang={data.lang} nav={data.nav} {alternates} />
         <!-- Filled by /js/lang-hint.js when the reader's browser prefers a language this page also exists in.
@@ -48,7 +56,7 @@
             data-names={JSON.stringify(localeName)}
             class="border-base-300 bg-base-100 fixed inset-x-0 bottom-0 z-40 border-t shadow-lg">
         </div>
-        <main class="flex-1">
+        <main id="main" tabindex="-1" class="flex-1 outline-none">
             {@render children()}
         </main>
         <Footer lang={data.lang} />

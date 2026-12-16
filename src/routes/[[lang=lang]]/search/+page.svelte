@@ -4,7 +4,9 @@
     import { goto } from "$app/navigation";
     import FilterChips from "#lib/components/FilterChips.svelte";
     import Seo from "#lib/components/Seo.svelte";
-    import { type Locale, localeFromPath, localeNameIn, locales, t } from "#lib/i18n.js";
+    import { type Locale, localeFromPath, locales, t, writtenIn } from "#lib/i18n.js";
+    // Pagefind splits Vietnamese loosely; this keeps only results that really hold the query
+    import { keepMatches } from "#lib/search-match.js";
 
     let { data } = $props();
     let lang = $derived(data.lang);
@@ -72,9 +74,7 @@
         );
         if (!search) return; // superseded by a newer keystroke
         const found = await Promise.all(search.results.slice(0, MAX_RESULTS * 2).map((r) => r.data()));
-        const tokens = fold(query).split(/[^a-z0-9]+/).filter(Boolean);
-        const matched = found
-            .filter((r) => tokens.every((token) => new RegExp(`(^|[^a-z0-9])${token}`).test(fold(r.content))))
+        const matched = keepMatches(found, query)
             .map((r) => {
                 const path = new URL(r.url, window.location.origin).pathname;
                 return { ...r, url: path, lang: localeFromPath(path) };
@@ -84,17 +84,6 @@
         results = matched.filter((r) => r.lang === lang || !ownKeys.has(r.meta.key)).slice(0, MAX_RESULTS);
         searched = true;
     };
-
-    /**
-     * Pagefind splits an unknown word into short indexed fragments for Vietnamese ("coxyz" hits "có"),
-     * so a result is kept only when every query word really starts a word in it, ignoring diacritics.
-     */
-    const fold = (text: string) =>
-        text
-            .normalize("NFD")
-            .replace(/[̀-ͯ]/g, "")
-            .replace(/đ/gi, "d")
-            .toLowerCase();
 
     const pick = (id: string | null) => {
         category = id;
@@ -139,7 +128,9 @@
                                 {result.meta.title}
                             </a>
                             {#if result.lang !== lang}
-                                <span class="text-base-content/70 ms-1 text-xs">{localeNameIn[lang][result.lang]}</span>
+                                <span class="text-base-content/80 ms-1 inline-flex items-center gap-1 text-xs font-medium">
+                                    <span class="iconify lucide--languages size-3.5" aria-hidden="true"></span>{writtenIn[lang][result.lang]}
+                                </span>
                             {/if}
                             <!-- eslint-disable-next-line svelte/no-at-html-tags -- excerpt comes from our own index, with <mark> highlights -->
                             <p class="text-base-content/70 [&_mark]:bg-primary/25 [&_mark]:text-base-content [&_mark]:rounded-sm mt-1 text-sm" lang={result.lang}>{@html result.excerpt}</p>

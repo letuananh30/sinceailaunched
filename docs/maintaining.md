@@ -23,8 +23,11 @@ Open `/admin/` on the site, or `http://localhost:5173/admin/index.html` while `n
   Commit and push the changes yourself afterwards.
 - **Sign In Using Access Token**: commits straight to GitHub. Create a fine-grained token with
   *Contents: read and write* on this repository and paste it there; it stays in that browser only.
-- **Sign In with GitHub** needs an OAuth helper (Sveltia CMS Authenticator on Cloudflare Workers);
-  it is not set up yet.
+- **Sign In with GitHub** is hidden: it needs an OAuth helper, and without one Sveltia CMS sends the sign-in
+  to Netlify's, which does not know a site hosted on GitHub Pages. To turn it on, deploy
+  [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) on Cloudflare Workers (its README
+  lists the GitHub App and the `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `ALLOWED_DOMAINS` variables),
+  then put the worker URL in `AUTH_URL` in `scripts/cms-config.mjs` (or `CMS_AUTH_URL`).
 
 The CMS commits to `letuananh30/sinceailaunched` (override with `CMS_REPO=owner/name`, or edit `REPO` in `scripts/cms-config.mjs`).
 The CMS form (`static/admin/config.yml`) is generated before every `dev` and `build`, with the category and
@@ -60,7 +63,14 @@ sources:                    # optional, listed at the end; only pages you have o
 ---
 
 Body in Markdown. Use ## headings; three or more produce a table of contents.
+A claim backed by a source ends with its number from `sources`, e.g. "... twice as fast [1]."
 ```
+
+In the body:
+
+- `[1]`, `[2]` … link to that entry of `sources`; the build fails on a number the post does not list.
+- A prompt the reader should paste into a chatbot goes in a ```` ```prompt ```` block: it is shown as a
+  labelled box with a Copy button, never as a quote. Use `>` only for real quotations.
 
 `key`, `category`, `tags`, `date`, `updated`, `featured`, `featuredOrder`, `draft`, `author` and `sources` are shared: they must be
 identical in both files (the CMS keeps them in sync). Images go in `static/images/uploads/`.
