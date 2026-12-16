@@ -12,7 +12,8 @@
     {lang}
     title={data.name}
     description={t(lang, "categoryPosts", { name: data.name })}
-    alternates={data.alternates} />
+    alternates={data.alternates}
+    noindex={!data.indexable} />
 
 <div class="container py-8">
     <Breadcrumbs items={data.breadcrumbs} {lang} />

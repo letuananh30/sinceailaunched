@@ -1,7 +1,16 @@
 import type { RequestHandler } from "./$types";
 
 import { defaultLocale, type Locale, localize, locales, siteUrl } from "#lib/i18n.js";
-import { categoryUrl, getAllCategories, getAllPosts, getAllTags, postAlternates, tagUrl } from "#lib/server/content.js";
+import {
+    categoryHasPosts,
+    categoryUrl,
+    getAllCategories,
+    getAllPosts,
+    getAllTags,
+    postAlternates,
+    tagHasPosts,
+    tagUrl,
+} from "#lib/server/content.js";
 import type { Alternates } from "#lib/types.js";
 
 export const prerender = true;
@@ -25,8 +34,13 @@ export const GET: RequestHandler = () => {
     const urls = [
         entry(everyLocale((lang) => localize(lang, "/"))),
         entry(everyLocale((lang) => localize(lang, "/about/"))),
-        ...getAllCategories().map((node) => entry(everyLocale((lang) => categoryUrl(lang, node)))),
-        ...getAllTags().map((tag) => entry(everyLocale((lang) => tagUrl(lang, tag.id)))),
+        // Empty category and tag pages exist but are noindex, so they stay out of the sitemap too
+        ...getAllCategories()
+            .filter((node) => categoryHasPosts(node.id))
+            .map((node) => entry(everyLocale((lang) => categoryUrl(lang, node)))),
+        ...getAllTags()
+            .filter((tag) => tagHasPosts(tag.id))
+            .map((tag) => entry(everyLocale((lang) => tagUrl(lang, tag.id)))),
         ...getAllPosts().map((post) => entry(postAlternates(post), post.updated ?? post.date)),
     ].join("");
 

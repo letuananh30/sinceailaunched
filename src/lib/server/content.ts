@@ -300,6 +300,14 @@ export const categoryTrail = (id: string) => {
     return [...node.ancestors.map((a) => categoryById.get(a)!), node];
 };
 
+/**
+ * Category and tag pages are built even when empty, so links never break, but an empty one is kept
+ * out of search: noindex on the page and no sitemap entry. Both read these, so they cannot disagree.
+ */
+export const categoryHasPosts = (id: string) =>
+    posts.some((post) => categoryTrail(post.categoryId).some((node) => node.id === id));
+export const tagHasPosts = (id: string) => posts.some((post) => post.tagIds.includes(id));
+
 /** Content in the page language when it exists, otherwise the other language with a badge. */
 export const toListItem = (post: Post, lang: Locale): ListItem => {
     const own = post.translations[lang];
