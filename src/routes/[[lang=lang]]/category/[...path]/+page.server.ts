@@ -3,7 +3,14 @@ import { error } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
 
 import { defaultLocale, type Locale, localize, locales, t } from "#lib/i18n.js";
-import { categoryTrail, categoryUrl, findCategoryByPath, getAllPosts, toListItem } from "#lib/server/content.js";
+import {
+    categoryHasPosts,
+    categoryTrail,
+    categoryUrl,
+    findCategoryByPath,
+    getAllPosts,
+    toListItem,
+} from "#lib/server/content.js";
 
 export const load: PageServerLoad = ({ params }) => {
     const lang = (params.lang ?? defaultLocale) as Locale;
@@ -18,6 +25,7 @@ export const load: PageServerLoad = ({ params }) => {
         name: node.label[lang],
         depth: node.depth,
         items,
+        indexable: categoryHasPosts(node.id),
         filterOptions: node.children.map((child) => ({ id: child.id, label: child.label[lang] })),
         breadcrumbs: [
             { label: t(lang, "home"), url: localize(lang, "/") },

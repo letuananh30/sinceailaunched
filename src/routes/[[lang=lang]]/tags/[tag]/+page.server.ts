@@ -3,7 +3,7 @@ import { error } from "@sveltejs/kit";
 import type { EntryGenerator, PageServerLoad } from "./$types";
 
 import { defaultLocale, type Locale, localize, locales, t } from "#lib/i18n.js";
-import { getAllPosts, getAllTags, getTag, tagUrl, toListItem } from "#lib/server/content.js";
+import { getAllPosts, getAllTags, getTag, tagHasPosts, tagUrl, toListItem } from "#lib/server/content.js";
 
 /** Every tag page is built, like every category page, so the sitemap never lists one that is missing. */
 export const entries: EntryGenerator = () =>
@@ -21,6 +21,7 @@ export const load: PageServerLoad = ({ params }) => {
         items: getAllPosts()
             .filter((post) => post.tagIds.includes(tag.id))
             .map((post) => toListItem(post, lang)),
+        indexable: tagHasPosts(tag.id),
         breadcrumbs: [
             { label: t(lang, "home"), url: localize(lang, "/") },
             { label: t(lang, "tagTitle", { tag: tag.label[lang] }), url: tagUrl(lang, tag.id) },

@@ -9,7 +9,12 @@
     let title = $derived(t(lang, "tagTitle", { tag: data.name }));
 </script>
 
-<Seo {lang} {title} description={`${title} · ${t(lang, "postsCount", { n: data.items.length })}`} alternates={data.alternates} />
+<Seo
+    {lang}
+    {title}
+    description={`${title} · ${t(lang, "postsCount", { n: data.items.length })}`}
+    alternates={data.alternates}
+    noindex={!data.indexable} />
 
 <div class="container py-8">
     <Breadcrumbs items={data.breadcrumbs} {lang} />

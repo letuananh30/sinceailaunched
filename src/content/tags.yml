@@ -1,18 +1,27 @@
 # Flat tags that cut across categories. A post may only use tags listed here,
 # so the same idea never appears under two spellings. Tag ids must not reuse a category id.
+# Tools as readers search them (one product per tag: GitHub Copilot and Microsoft Copilot differ),
+# then ideas that span several categories. Anything a category already covers is not a tag.
 # Editable in the CMS (Danh mục và thẻ); it rewrites this file but keeps this comment block.
 
 - { id: chatgpt, label: { vi: ChatGPT, en: ChatGPT } }
-- { id: agents, label: { vi: AI agent, en: AI agents } }
-- { id: automation, label: { vi: Tự động hóa, en: Automation } }
-- { id: entry-level, label: { vi: Người mới đi làm, en: Entry-level } }
-- { id: homework, label: { vi: Bài tập về nhà, en: Homework } }
-- { id: image-generation, label: { vi: Tạo ảnh, en: Image generation } }
+- { id: claude, label: { vi: Claude, en: Claude } }
+- { id: gemini, label: { vi: Gemini, en: Gemini } }
+- { id: deepseek, label: { vi: DeepSeek, en: DeepSeek } }
+- { id: perplexity, label: { vi: Perplexity, en: Perplexity } }
+- { id: notebooklm, label: { vi: NotebookLM, en: NotebookLM } }
+- { id: microsoft-copilot, label: { vi: Microsoft Copilot, en: Microsoft Copilot } }
+- { id: github-copilot, label: { vi: GitHub Copilot, en: GitHub Copilot } }
+- { id: cursor, label: { vi: Cursor, en: Cursor } }
+- { id: claude-code, label: { vi: Claude Code, en: Claude Code } }
+- { id: n8n, label: { vi: n8n, en: n8n } }
+- { id: ai-agents, label: { vi: AI agent, en: AI agents } }
+- { id: mcp, label: { vi: MCP, en: MCP } }
+- { id: prompts, label: { vi: Câu lệnh (prompt), en: Prompts } }
+- { id: api, label: { vi: API, en: API } }
+- { id: local-ai, label: { vi: AI chạy trên máy, en: Local AI } }
 - { id: open-source, label: { vi: Mã nguồn mở, en: Open source } }
-- { id: eu-ai-act, label: { vi: EU AI Act, en: EU AI Act } }
-- { id: search, label: { vi: Tìm kiếm, en: Search } }
-- { id: deepfake, label: { vi: Deepfake, en: Deepfakes } }
-- { id: translation, label: { vi: Dịch thuật, en: Translation } }
-- { id: customer-service, label: { vi: Chăm sóc khách hàng, en: Customer service } }
-- { id: kids, label: { vi: Trẻ em, en: Kids } }
-- { id: solo-founder, label: { vi: Một mình khởi nghiệp, en: Solo founders } }
+- { id: cost, label: { vi: Chi phí & gói miễn phí, en: Cost & free tiers } }
+- { id: comparisons, label: { vi: So sánh, en: Comparisons } }
+- { id: spreadsheets, label: { vi: Excel & bảng tính, en: Spreadsheets } }
+- { id: ai-vietnamese, label: { vi: AI với tiếng Việt, en: AI in Vietnamese } }
