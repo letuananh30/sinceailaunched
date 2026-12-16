@@ -10,6 +10,14 @@ tags:
 date: 2026-12-10
 featured: true
 featuredOrder: 4
+takeaways:
+  - "Giao cho AI bản đầu tiên, giữ lại cho mình bản cuối cùng."
+  - "Mỗi tuần dành hẳn một ngày nói chuyện với khách hàng, không dùng AI."
+  - "Kế toán và thuế vẫn cần người có chuyên môn, vì bạn là người chịu trách nhiệm pháp lý."
+sources:
+  - title: "Why startups fail, according to their founders"
+    publisher: "Fortune"
+    url: "https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/"
 ---
 
 Ngày trước, mở một doanh nghiệp nhỏ trên mạng nghĩa là phải thuê, hoặc tự học, cả chục kỹ năng: thiết kế logo, viết trang giới thiệu, làm website, trả lời khách, chạy quảng cáo, ghi sổ sách. Giờ có một lời hứa mới: **một người cộng vài công cụ AI là đủ.**

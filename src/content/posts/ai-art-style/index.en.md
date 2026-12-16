@@ -8,6 +8,23 @@ tags:
   - image-generation
 date: 2026-12-11
 featured: false
+takeaways:
+  - "If you make art: the law protects your works, not your look, so put human-made terms in your contracts."
+  - "If you generate images: a purely machine-made picture gets no US copyright."
+  - "Watch the training lawsuits, not the style debate: they decide who gets paid."
+sources:
+  - title: "17 U.S. Code § 102: Subject matter of copyright"
+    publisher: "Cornell Legal Information Institute"
+    url: "https://www.law.cornell.edu/uscode/text/17/102"
+  - title: "Copyright Office Releases Part 2 of Artificial Intelligence Report"
+    publisher: "US Copyright Office"
+    url: "https://www.copyright.gov/newsnet/2025/1060.html"
+  - title: "Inside the Copyright Office's Report, Part 1: Digital Replicas"
+    publisher: "Library of Congress"
+    url: "https://blogs.loc.gov/copyright/2024/08/inside-the-copyright-offices-report-copyright-and-artificial-intelligence-part-1-digital-replicas/"
+  - title: "What is Glaze"
+    publisher: "University of Chicago"
+    url: "https://glaze.cs.uchicago.edu/what-is-glaze.html"
 ---
 
 Type an illustrator's name after "in the style of" and an image generator will often produce something their fans would recognise at a glance. The artist didn't draw it, wasn't asked, and won't be paid.

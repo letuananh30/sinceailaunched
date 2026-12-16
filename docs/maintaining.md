@@ -31,7 +31,7 @@ The CMS form (`static/admin/config.yml`) is generated before every `dev` and `bu
 tag choices taken from `src/content/*.yml`; run `npm run cms` to regenerate it by hand.
 
 Every post opens with a Vietnamese and an English tab. Leave the title empty in a language that is not
-written yet: the post then shows in that language's lists with an `EN` / `VI` badge.
+written yet: the post then shows in that language's lists, marked with the language it is written in.
 
 ### By hand
 
@@ -43,6 +43,8 @@ key: ai-and-jobs            # must equal the folder name
 title: "..."                # empty = this language is not written yet
 slug: ascii-words-with-dashes   # the URL, never change it after publishing
 summary: "40-200 characters. Shown under the title, on cards and as the meta description."
+takeaways:                  # optional, at most 3: what it means for the reader, shown at the top
+  - "..."
 category: hiring            # an id from src/content/categories.yml
 tags: [entry-level]         # ids from src/content/tags.yml
 date: 2026-12-10
@@ -50,12 +52,17 @@ updated: 2026-12-20         # optional
 featured: true              # shown under "Chọn lọc" / "Editor's picks"
 featuredOrder: 1            # optional order among featured posts
 draft: false
+author: "..."               # optional, shown next to the date
+sources:                    # optional, listed at the end; only pages you have opened and read
+  - title: "..."
+    publisher: "..."
+    url: "https://..."
 ---
 
 Body in Markdown. Use ## headings; three or more produce a table of contents.
 ```
 
-`key`, `category`, `tags`, `date`, `updated`, `featured`, `featuredOrder` and `draft` are shared: they must be
+`key`, `category`, `tags`, `date`, `updated`, `featured`, `featuredOrder`, `draft`, `author` and `sources` are shared: they must be
 identical in both files (the CMS keeps them in sync). Images go in `static/images/uploads/`.
 
 The build fails with a message naming the file when a post uses an unknown category or tag, a shared field

@@ -6,7 +6,7 @@ import categoriesSource from "../../content/categories.yml?raw";
 import tagsSource from "../../content/tags.yml?raw";
 import { type Locale, locales, localize } from "#lib/i18n.js";
 import { cleanHtml, findViolations } from "#lib/server/sanitize.js";
-import type { CategoryNode, ListItem, PostTranslation, TocEntry } from "#lib/types.js";
+import type { CategoryNode, ListItem, PostTranslation, Source, TocEntry } from "#lib/types.js";
 
 /* ---------- Schemas: a broken content file fails the build with a readable message ---------- */
 
@@ -30,6 +30,12 @@ const optional = <T extends z.ZodType>(schema: T) =>
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "date must be YYYY-MM-DD");
 
+const sourceSchema = z.object({
+    title: z.string().min(1),
+    publisher: z.string().min(1),
+    url: z.string().regex(/^https:\/\/[^\s]+$/, "source url must start with https://"),
+});
+
 /** Fields shared by every language file of a post; they must be identical across files. */
 const sharedSchema = z.object({
     key: slugSchema,
@@ -40,6 +46,8 @@ const sharedSchema = z.object({
     featured: z.preprocess((v) => v ?? false, z.boolean()),
     featuredOrder: optional(z.number().int()),
     draft: z.preprocess((v) => v ?? false, z.boolean()),
+    author: optional(z.string()),
+    sources: z.preprocess((v) => v ?? [], z.array(sourceSchema)),
 });
 const SHARED_FIELDS = Object.keys(sharedSchema.shape) as (keyof z.infer<typeof sharedSchema>)[];
 
@@ -48,6 +56,7 @@ const translationSchema = z.object({
     title: z.string().min(5),
     slug: slugSchema,
     summary: z.string().min(40, "summary is too short (min 40)").max(200, "summary is too long (max 200)"),
+    takeaways: z.preprocess((v) => v ?? [], z.array(z.string().min(1)).max(3, "at most 3 takeaways")),
 });
 
 const MAX_CATEGORY_DEPTH = 3;
@@ -156,6 +165,8 @@ export type Post = {
     updated?: string;
     featured: boolean;
     featuredOrder?: number;
+    author?: string;
+    sources: Source[];
     translations: Partial<Record<Locale, PostTranslation>>;
 };
 
@@ -216,6 +227,7 @@ for (const [key, files] of filesByKey) {
             summary: tr.summary,
             url: postUrl(lang, tr.slug),
             readingMinutes: readingMinutes(body),
+            takeaways: tr.takeaways,
             ...renderMarkdown(body, file),
         };
     }
@@ -235,6 +247,8 @@ for (const [key, files] of filesByKey) {
         updated: meta.updated,
         featured: meta.featured,
         featuredOrder: meta.featuredOrder,
+        author: meta.author,
+        sources: meta.sources,
         translations,
     });
 }
@@ -263,6 +277,7 @@ export const toListItem = (post: Post, lang: Locale): ListItem => {
     const own = post.translations[lang];
     const shown = own ?? Object.values(post.translations)[0]!;
     const category = categoryById.get(post.categoryId)!;
+    const top = category.ancestors.length ? categoryById.get(category.ancestors[0]) : undefined;
     return {
         key: post.key,
         contentLang: shown.lang,
@@ -271,7 +286,13 @@ export const toListItem = (post: Post, lang: Locale): ListItem => {
         url: shown.url,
         date: post.date,
         readingMinutes: shown.readingMinutes,
-        category: { id: category.id, label: category.label[lang], url: categoryUrl(lang, category) },
+        takeaways: shown.takeaways,
+        category: {
+            id: category.id,
+            label: category.label[lang],
+            topLabel: top?.label[lang],
+            url: categoryUrl(lang, category),
+        },
         categoryPath: [...category.ancestors, category.id],
         tagIds: post.tagIds,
     };
@@ -280,7 +301,9 @@ export const toListItem = (post: Post, lang: Locale): ListItem => {
 export const findPostBySlug = (lang: Locale, slug: string) =>
     posts.find((post) => post.translations[lang]?.slug === slug);
 
-export const relatedPosts = (post: Post, lang: Locale, limit = 3) => {
+/** Posts the reader can read in the page language come first, then the closest in topic. */
+export const relatedPosts = (post: Post, lang: Locale, limit = 4) => {
+    const readable = (other: Post) => (other.translations[lang] ? 1 : 0);
     const sameBranch = (other: Post) => {
         const a = categoryById.get(post.categoryId)!;
         const b = categoryById.get(other.categoryId)!;
@@ -295,7 +318,7 @@ export const relatedPosts = (post: Post, lang: Locale, limit = 3) => {
         .filter((other) => other.key !== post.key)
         .map((other) => ({ other, s: score(other) }))
         .filter(({ s }) => s > 0)
-        .sort((x, y) => y.s - x.s || y.other.date.localeCompare(x.other.date))
+        .sort((x, y) => readable(y.other) - readable(x.other) || y.s - x.s || y.other.date.localeCompare(x.other.date))
         .slice(0, limit)
         .map(({ other }) => toListItem(other, lang));
 };

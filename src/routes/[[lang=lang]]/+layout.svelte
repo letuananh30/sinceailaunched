@@ -13,6 +13,9 @@
     let alternates = $derived((page.data.alternates ?? {}) as Alternates);
 
     afterNavigate(({ type, shallow }) => {
+        // The drawer is a plain checkbox, so a client-side page change would leave it covering the new page
+        const drawer = document.getElementById("nav-drawer") as HTMLInputElement | null;
+        if (drawer && type !== "enter" && !shallow) drawer.checked = false;
         // Shallow URL updates (filters, search query) keep the same page and its translations
         if (type !== "enter" && !shallow) (window as Window & { salLangHint?: () => void }).salLangHint?.();
     });
@@ -30,7 +33,7 @@
 </svelte:head>
 
 <div class="drawer">
-    <input id="nav-drawer" type="checkbox" class="drawer-toggle" />
+    <input id="nav-drawer" type="checkbox" class="drawer-toggle" autocomplete="off" aria-label={t(data.lang, "menu")} />
     <div class="drawer-content flex min-h-screen flex-col">
         <Topbar lang={data.lang} nav={data.nav} {alternates} />
         <!-- Filled by /js/lang-hint.js when the reader's browser prefers a language this page also exists in.
@@ -51,7 +54,7 @@
         <Footer lang={data.lang} />
     </div>
     <div class="drawer-side z-50">
-        <label for="nav-drawer" aria-label="close menu" class="drawer-overlay"></label>
-        <MobileNav lang={data.lang} nav={data.nav} />
+        <label for="nav-drawer" aria-label={t(data.lang, "closeMenu")} class="drawer-overlay"></label>
+        <MobileNav lang={data.lang} nav={data.nav} {alternates} />
     </div>
 </div>

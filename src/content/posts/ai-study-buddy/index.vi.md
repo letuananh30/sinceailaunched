@@ -10,6 +10,17 @@ tags:
 date: 2026-12-15
 featured: true
 featuredOrder: 1
+takeaways:
+  - "Muốn nhớ lâu, hãy bảo chatbot hỏi bạn từng câu thay vì đưa lời giải."
+  - "Viết câu trả lời của mình ra trước, rồi mới nhờ AI nhận xét."
+  - "Kiến thức quan trọng thì đối chiếu với giáo trình, vì chatbot có thể sai mà vẫn rất tự tin."
+sources:
+  - title: "Repeated test-taking better for retention than repeated studying, research shows"
+    publisher: "Washington University in St. Louis"
+    url: "https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying-research-shows/"
+  - title: "Generative AI without guardrails can harm learning: Evidence from high school mathematics"
+    publisher: "PNAS (2025)"
+    url: "https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html"
 ---
 
 Hãy tưởng tượng hai sinh viên cùng ôn một chương xác suất với cùng một chatbot. Người thứ nhất dán đề bài vào, nhận lời giải, chép lại, và đi ngủ. Người thứ hai gõ: *"Đừng giải hộ. Hỏi tôi từng bước một, và chỉ gợi ý khi tôi sai."*

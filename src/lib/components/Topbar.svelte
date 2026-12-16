@@ -8,8 +8,8 @@
 </script>
 
 <header class="border-base-300 bg-base-100/95 sticky top-0 z-40 border-b backdrop-blur">
-    <div class="relative container flex h-16 items-center gap-4">
-        <label for="nav-drawer" class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label={t(lang, "menu")}>
+    <div class="relative container flex h-16 items-center gap-2 sm:gap-4">
+        <label for="nav-drawer" class="btn btn-ghost btn-square lg:hidden" aria-label={t(lang, "menu")}>
             <span class="iconify lucide--menu size-5"></span>
         </label>
 
@@ -18,13 +18,13 @@
         </a>
 
         <!-- Desktop mega menu: level 1 in the bar, levels 2 and 3 in one panel so no nested flyouts -->
-        <nav class="hidden h-full lg:flex" aria-label="Categories">
+        <nav class="hidden h-full lg:flex" aria-label={t(lang, "topics")}>
             <ul class="flex h-full">
                 {#each nav as top (top.id)}
                     <li class="mega-item flex h-full items-center">
                         <a
                             href={top.url}
-                            class="hover:text-primary flex items-center gap-1 px-3 text-sm font-medium transition-colors">
+                            class="hover:link-mark flex items-center gap-1 px-3 text-sm font-medium">
                             {top.label}
                             {#if top.children.length}
                                 <span class="iconify lucide--chevron-down size-3.5 opacity-60"></span>
@@ -32,19 +32,19 @@
                         </a>
                         {#if top.children.length}
                             <div
-                                class="mega-panel border-base-300 bg-base-100 invisible absolute inset-x-0 top-full translate-y-1 border-b opacity-0 shadow-lg transition-all duration-150">
+                                class="mega-panel border-base-300 bg-base-100 invisible absolute inset-x-0 top-full translate-y-1 border-b opacity-0 shadow-soft transition-all duration-150">
                                 <div class="container grid grid-cols-4 gap-x-8 gap-y-6 py-6">
                                     {#each top.children as mid (mid.id)}
                                         <div>
                                             <a
                                                 href={mid.url}
-                                                class="text-base-content/60 hover:text-primary text-xs font-semibold tracking-wide uppercase"
+                                                class="text-base-content/60 hover:link-mark hover:text-base-content text-xs font-semibold tracking-wide uppercase"
                                                 >{mid.label}</a>
                                             {#if mid.children.length}
                                                 <ul class="mt-2 space-y-1.5">
                                                     {#each mid.children as leaf (leaf.id)}
                                                         <li>
-                                                            <a href={leaf.url} class="hover:text-primary text-sm"
+                                                            <a href={leaf.url} class="hover:link-mark text-sm"
                                                                 >{leaf.label}</a>
                                                         </li>
                                                     {/each}
@@ -53,8 +53,9 @@
                                         </div>
                                     {/each}
                                     <div class="col-span-4">
-                                        <a href={top.url} class="link link-primary text-sm">
-                                            {t(lang, "seeAll")}: {top.label} →
+                                        <a href={top.url} class="link-mark inline-flex items-center gap-1 text-sm font-medium">
+                                            {t(lang, "seeAll")}: {top.label}
+                                            <span class="iconify lucide--arrow-right size-4"></span>
                                         </a>
                                     </div>
                                 </div>
@@ -65,22 +66,25 @@
             </ul>
         </nav>
 
-        <div class="ms-auto flex items-center gap-1">
+        <div class="ms-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
             <a
                 href={localize(lang, "/search/")}
-                class="btn btn-ghost btn-square btn-sm"
+                class="btn btn-ghost btn-square"
                 aria-label={t(lang, "search")}
                 title={t(lang, "search")}>
                 <span class="iconify lucide--search size-4.5"></span>
             </a>
-            <LanguageSwitch {lang} {alternates} />
+            <!-- What does not fit on a phone moves to the drawer (MobileNav) -->
+            <div class="max-[359px]:hidden"><LanguageSwitch {lang} {alternates} /></div>
             <button
                 type="button"
                 data-theme-toggle
-                class="btn btn-ghost btn-square btn-sm"
+                class="btn btn-ghost btn-square max-sm:hidden"
                 aria-label={t(lang, "toggleTheme")}
                 title={t(lang, "toggleTheme")}>
-                <span class="iconify lucide--sun-moon size-4.5"></span>
+                <!-- The icon is the theme a click switches to -->
+                <span class="inline-flex dark:hidden"><span class="iconify lucide--moon size-4.5"></span></span>
+                <span class="hidden dark:inline-flex"><span class="iconify lucide--sun size-4.5"></span></span>
             </button>
         </div>
     </div>

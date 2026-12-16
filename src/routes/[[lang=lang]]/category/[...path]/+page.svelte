@@ -15,7 +15,7 @@
     alternates={data.alternates} />
 
 <div class="container py-8">
-    <Breadcrumbs items={data.breadcrumbs} />
+    <Breadcrumbs items={data.breadcrumbs} {lang} />
     <h1 class="mt-3 mb-6 text-3xl font-bold">{data.name}</h1>
     <!-- Every post is in the HTML so crawlers reach it; chips narrow to the next level down -->
     <FilterablePostList items={data.items} options={data.filterOptions} {lang} pageSize={1000} />
