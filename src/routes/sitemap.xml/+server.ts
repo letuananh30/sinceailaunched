@@ -1,6 +1,6 @@
 import type { RequestHandler } from "./$types";
 
-import { defaultLocale, type Locale, localize, locales, siteUrl } from "#lib/i18n.js";
+import { type Locale, localize, locales, siteUrl } from "#lib/i18n.js";
 import {
     categoryHasPosts,
     categoryUrl,
@@ -15,17 +15,15 @@ import type { Alternates } from "#lib/types.js";
 
 export const prerender = true;
 
-/** Each URL lists its translations, so search engines pair the Vietnamese and English pages. */
+/**
+ * One <url> per page and language. Translations are paired by the hreflang links every page carries in its
+ * <head> (Seo.svelte); Google treats that and sitemap annotations as equivalent. Keeping xhtml:link out of
+ * the sitemap also lets browsers show it as an XML tree: XHTML-namespaced elements make Chrome render it as text.
+ */
 const entry = (alternates: Alternates, lastmod?: string) =>
     Object.values(alternates)
-        .map((path) => {
-            const links = Object.entries(alternates)
-                .map(([code, p]) => `<xhtml:link rel="alternate" hreflang="${code}" href="${siteUrl}${p}"/>`)
-                .join("");
-            const xDefault = alternates[defaultLocale] ?? path;
-            return `<url><loc>${siteUrl}${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}${links}<xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${xDefault}"/></url>`;
-        })
-        .join("");
+        .map((path) => `  <url><loc>${siteUrl}${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`)
+        .join("\n");
 
 const everyLocale = (toPath: (lang: Locale) => string) =>
     Object.fromEntries(locales.map((code) => [code, toPath(code)])) as Alternates;
@@ -42,8 +40,8 @@ export const GET: RequestHandler = () => {
             .filter((tag) => tagHasPosts(tag.id))
             .map((tag) => entry(everyLocale((lang) => tagUrl(lang, tag.id)))),
         ...getAllPosts().map((post) => entry(postAlternates(post), post.updated ?? post.date)),
-    ].join("");
+    ].join("\n");
 
-    const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}</urlset>`;
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
     return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
 };
