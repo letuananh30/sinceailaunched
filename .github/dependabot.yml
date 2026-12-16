@@ -8,6 +8,11 @@ updates:
       groups:
           minor-and-patch:
               update-types: [minor, patch]
+      ignore:
+          # @sveltejs/kit and svelte-check accept TypeScript "^6.0.0 || ^7.1.0", so npm ci fails on 7.0.x
+          # (#17). 7.1 and later are not ignored: Dependabot proposes them once they are released.
+          - dependency-name: typescript
+            versions: ["7.0.x"]
 
     - package-ecosystem: github-actions
       directory: /
