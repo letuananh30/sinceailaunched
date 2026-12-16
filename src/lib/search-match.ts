@@ -45,7 +45,7 @@ export const keepMatches = <T extends { content: string }>(results: T[], query: 
         return typing && index === words.length - 1 ? body : `${body}(?!${LETTER})`;
     };
     const each = words.map((word, index) => new RegExp(WORD_START + wordPattern(word, index), "u"));
-    const phrase = new RegExp(WORD_START + words.map(wordPattern).join(GAP), "u");
+    const phrase = new RegExp(WORD_START + words.map((word, index) => wordPattern(word, index)).join(GAP), "u");
 
     const texts = results.map((result) => normalize(result.content));
     const withEveryWord = results.filter((_, index) => each.every((re) => re.test(texts[index])));
