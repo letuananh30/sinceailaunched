@@ -1,17 +1,27 @@
 import { error } from "@sveltejs/kit";
 
-import type { PageServerLoad } from "./$types";
+import type { EntryGenerator, PageServerLoad } from "./$types";
 
 import { defaultLocale, type Locale, localize, siteUrl, t } from "#lib/i18n.js";
 import {
     categoryTrail,
     categoryUrl,
     findPostBySlug,
+    getAllPosts,
     getTag,
     postAlternates,
     relatedPosts,
     tagUrl,
 } from "#lib/server/content.js";
+
+/** Every published translation is built even if no page links to it (vite.config.ts relies on this). */
+export const entries: EntryGenerator = () =>
+    getAllPosts().flatMap((post) =>
+        Object.values(post.translations).map((tr) => ({
+            slug: tr.slug,
+            ...(tr.lang === defaultLocale ? {} : { lang: tr.lang }),
+        })),
+    );
 
 export const load: PageServerLoad = ({ params }) => {
     const lang = (params.lang ?? defaultLocale) as Locale;
