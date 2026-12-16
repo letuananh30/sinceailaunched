@@ -95,9 +95,36 @@ body {
     @apply link-mark;
 }
 
+/*
+ * One mark, one meaning: the yellow bar belongs to "What it means for you".
+ * A quote gets a neutral bar; a prompt to paste is a labelled box with a Copy button (/js/article.js).
+ */
 .article-body :where(blockquote) {
-    border-inline-start: 4px solid var(--color-primary);
+    border-inline-start: 4px solid color-mix(in oklab, var(--color-base-content) 25%, transparent);
     font-style: normal;
+}
+
+.article-body figure:has(> pre > code.language-prompt) {
+    @apply border-base-300 bg-base-200 rounded-box border p-4;
+}
+
+.article-body figure:has(> pre > code.language-prompt) > figcaption {
+    @apply text-base-content/70 mt-0 mb-2 flex min-h-8 items-center justify-between gap-3 text-xs font-semibold tracking-wide uppercase;
+}
+
+/* Same size as the text around it: it is prose to read and paste, not code */
+.article-body pre:has(> code.language-prompt) {
+    @apply text-base-content m-0 bg-transparent p-0 font-sans text-[length:1em] leading-relaxed whitespace-pre-wrap;
+}
+
+.article-body pre > code.language-prompt {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+/* The section being read, marked by /js/article.js */
+[data-toc] a[aria-current="location"] {
+    @apply link-mark font-semibold;
 }
 
 .article-body :where(h2, h3) {

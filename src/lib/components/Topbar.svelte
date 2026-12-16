@@ -9,7 +9,7 @@
 
 <header class="border-base-300 bg-base-100/95 sticky top-0 z-40 border-b backdrop-blur">
     <div class="relative container flex h-16 items-center gap-2 sm:gap-4">
-        <label for="nav-drawer" class="btn btn-ghost btn-square lg:hidden" aria-label={t(lang, "menu")}>
+        <label for="nav-drawer" class="drawer-button btn btn-ghost btn-square lg:hidden" aria-label={t(lang, "menu")}>
             <span class="iconify lucide--menu size-5"></span>
         </label>
 
@@ -36,15 +36,15 @@
                                 <div class="container grid grid-cols-4 gap-x-8 gap-y-6 py-6">
                                     {#each top.children as mid (mid.id)}
                                         <div>
-                                            <a
-                                                href={mid.url}
-                                                class="text-base-content/60 hover:link-mark hover:text-base-content text-xs font-semibold tracking-wide uppercase"
-                                                >{mid.label}</a>
+                                            <!-- A link, not a label: it must still read as a place to go when it has no children -->
+                                            <a href={mid.url} class="hover:link-mark text-sm font-semibold">{mid.label}</a>
                                             {#if mid.children.length}
                                                 <ul class="mt-2 space-y-1.5">
                                                     {#each mid.children as leaf (leaf.id)}
                                                         <li>
-                                                            <a href={leaf.url} class="hover:link-mark text-sm"
+                                                            <a
+                                                                href={leaf.url}
+                                                                class="text-base-content/80 hover:link-mark hover:text-base-content text-sm"
                                                                 >{leaf.label}</a>
                                                         </li>
                                                     {/each}

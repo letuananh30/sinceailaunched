@@ -19,8 +19,6 @@ export const load: PageServerLoad = ({ params }) => {
     if (!post) error(404, "Post not found");
     const tr = post.translations[lang]!;
     const trail = categoryTrail(post.categoryId);
-    const related = relatedPosts(post, lang);
-    const next = related.find((item) => item.contentLang === lang);
     const organization = { "@type": "Organization", name: "Since AI Launched", url: siteUrl };
 
     return {
@@ -46,8 +44,7 @@ export const load: PageServerLoad = ({ params }) => {
             ...trail.map((node) => ({ label: node.label[lang], url: categoryUrl(lang, node) })),
             { label: tr.title, url: tr.url },
         ],
-        next,
-        related: related.filter((item) => item !== next).slice(0, 3),
+        readNext: relatedPosts(post, lang, 3),
         alternates: postAlternates(post),
         jsonLd: {
             "@context": "https://schema.org",

@@ -25,6 +25,11 @@ export const localeNameIn: Record<Locale, Record<Locale, string>> = {
     vi: { vi: "Tiếng Việt", en: "Tiếng Anh" },
     en: { vi: "Vietnamese", en: "English" },
 };
+/** Marks a post listed on a page of the other language, so it does not read as a topic: writtenIn[page][content] */
+export const writtenIn: Record<Locale, Record<Locale, string>> = {
+    vi: { vi: "Bài tiếng Việt", en: "Bài tiếng Anh" },
+    en: { vi: "In Vietnamese", en: "In English" },
+};
 
 /** Both languages of a text sit together, so one cannot be changed or added without seeing the other. */
 const messages = {
@@ -45,14 +50,19 @@ const messages = {
     home: { vi: "Trang chủ", en: "Home" },
     menu: { vi: "Menu", en: "Menu" },
     closeMenu: { vi: "Đóng menu", en: "Close menu" },
+    skipToContent: { vi: "Bỏ qua tới nội dung", en: "Skip to content" },
     filter: { vi: "Lọc theo chủ đề", en: "Filter by topic" },
     language: { vi: "Ngôn ngữ", en: "Language" },
     breadcrumb: { vi: "Vị trí trang", en: "Breadcrumb" },
     tags: { vi: "Thẻ", en: "Tags" },
-    related: { vi: "Bài liên quan", en: "Related posts" },
+    about: { vi: "Giới thiệu", en: "About" },
     readNext: { vi: "Đọc tiếp", en: "Read next" },
     takeaways: { vi: "Ý nghĩa với bạn", en: "What it means for you" },
     sources: { vi: "Nguồn tham khảo", en: "Sources" },
+    prompt: { vi: "Câu lệnh mẫu", en: "Prompt" },
+    copy: { vi: "Sao chép", en: "Copy" },
+    copied: { vi: "Đã chép", en: "Copied" },
+    copyFailed: { vi: "Chưa chép được, hãy bôi đen để chép", en: "Could not copy; select the text instead" },
     author: { vi: "Tác giả", en: "By" },
     published: { vi: "Đăng", en: "Published" },
     updated: { vi: "Cập nhật", en: "Updated" },

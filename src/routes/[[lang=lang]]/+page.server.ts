@@ -9,8 +9,9 @@ export const load: PageServerLoad = ({ params }) => {
     const lang = (params.lang ?? defaultLocale) as Locale;
     const posts = getAllPosts();
 
+    // Picks are the page's front window: only posts readable in its language; the rest still show under Latest
     const featured = posts
-        .filter((post) => post.featured)
+        .filter((post) => post.featured && post.translations[lang])
         .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99))
         .slice(0, 4)
         .map((post) => toListItem(post, lang));

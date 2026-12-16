@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import categoriesSource from "../../content/categories.yml?raw";
 import tagsSource from "../../content/tags.yml?raw";
-import { type Locale, locales, localize } from "#lib/i18n.js";
+import { type Locale, locales, localize, t } from "#lib/i18n.js";
 import { cleanHtml, findViolations } from "#lib/server/sanitize.js";
 import type { CategoryNode, ListItem, PostTranslation, Source, TocEntry } from "#lib/types.js";
 
@@ -121,11 +121,39 @@ const headingId = (text: string) =>
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "");
 
-const renderMarkdown = (source: string, file: string) => {
+const escapeHtml = (text: string) =>
+    text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** "[2]" in the body points at the second entry of the post's sources, so a claim shows where it can be checked. */
+const citations = (sourceCount: number, file: string) => ({
+    name: "citation",
+    level: "inline" as const,
+    start: (src: string) => /\[\d/.exec(src)?.index,
+    tokenizer(src: string) {
+        // Not a Markdown link: "[2](url)", "[2][ref]" and "[2]: url" stay as they are
+        const match = /^\[(\d{1,2})\](?![([:])/.exec(src);
+        if (!match) return undefined;
+        const n = Number(match[1]);
+        if (n < 1 || n > sourceCount) {
+            fail(file, `citation [${n}] has no matching entry in sources (the post lists ${sourceCount})`);
+        }
+        return { type: "citation", raw: match[0], n };
+    },
+    renderer: (token: Tokens.Generic) => `<sup><a href="#source-${token.n}">[${token.n}]</a></sup>`,
+});
+
+const renderMarkdown = (source: string, file: string, lang: Locale, sourceCount: number) => {
     const toc: TocEntry[] = [];
     let paragraphs = 0;
     const marked = new Marked({
+        extensions: [citations(sourceCount, file)],
         renderer: {
+            // A ```prompt block is text to paste into a chatbot: boxed and labelled, never styled as a quote.
+            // /js/article.js adds the Copy button.
+            code(token: Tokens.Code) {
+                if (token.lang !== "prompt") return false;
+                return `<figure><figcaption>${escapeHtml(t(lang, "prompt"))}</figcaption><pre><code class="language-prompt">${escapeHtml(token.text)}</code></pre></figure>\n`;
+            },
             heading(this: { parser: { parseInline: (t: Tokens.Generic[]) => string } }, token: Tokens.Heading) {
                 const html = this.parser.parseInline(token.tokens);
                 const id = headingId(token.text);
@@ -228,7 +256,7 @@ for (const [key, files] of filesByKey) {
             url: postUrl(lang, tr.slug),
             readingMinutes: readingMinutes(body),
             takeaways: tr.takeaways,
-            ...renderMarkdown(body, file),
+            ...renderMarkdown(body, file, lang, own.sources.length),
         };
     }
 

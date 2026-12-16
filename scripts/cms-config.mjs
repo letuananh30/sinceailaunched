@@ -7,6 +7,15 @@ import { parse, stringify } from "yaml";
 /** GitHub repository the CMS commits to ("owner/name"). Local repository mode works without it. */
 const REPO = process.env.CMS_REPO ?? "letuananh30/sinceailaunched";
 
+/**
+ * "Sign In with GitHub" needs an OAuth helper. Without base_url Sveltia CMS sends it to Netlify's,
+ * which only knows sites hosted on Netlify, so on GitHub Pages the button can never work.
+ * Until a helper is deployed (Sveltia CMS Authenticator on Cloudflare Workers, see docs/maintaining.md),
+ * only access-token sign-in is offered. Put the helper's URL here (or in CMS_AUTH_URL) to turn it on.
+ */
+const AUTH_URL = process.env.CMS_AUTH_URL ?? "";
+const auth = AUTH_URL ? { base_url: AUTH_URL } : { auth_methods: ["token"] };
+
 const categories = parse(readFileSync("src/content/categories.yml", "utf8"));
 const tags = parse(readFileSync("src/content/tags.yml", "utf8"));
 
@@ -24,7 +33,7 @@ const shared = { i18n: "duplicate" };
 const SLUG_PATTERN = ["^[a-z0-9]+(-[a-z0-9]+)*$", "Chữ thường không dấu, số, nối bằng dấu gạch ngang"];
 
 const config = {
-    backend: { name: "github", repo: REPO, branch: "main" },
+    backend: { name: "github", repo: REPO, branch: "main", ...auth },
     media_folder: "static/images/uploads",
     public_folder: "/images/uploads",
     i18n: {

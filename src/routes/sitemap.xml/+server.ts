@@ -24,6 +24,7 @@ const everyLocale = (toPath: (lang: Locale) => string) =>
 export const GET: RequestHandler = () => {
     const urls = [
         entry(everyLocale((lang) => localize(lang, "/"))),
+        entry(everyLocale((lang) => localize(lang, "/about/"))),
         ...getAllCategories().map((node) => entry(everyLocale((lang) => categoryUrl(lang, node)))),
         ...getAllTags().map((tag) => entry(everyLocale((lang) => tagUrl(lang, tag.id)))),
         ...getAllPosts().map((post) => entry(postAlternates(post), post.updated ?? post.date)),
