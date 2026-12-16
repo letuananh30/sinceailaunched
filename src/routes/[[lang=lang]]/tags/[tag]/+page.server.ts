@@ -1,9 +1,15 @@
 import { error } from "@sveltejs/kit";
 
-import type { PageServerLoad } from "./$types";
+import type { EntryGenerator, PageServerLoad } from "./$types";
 
 import { defaultLocale, type Locale, localize, locales, t } from "#lib/i18n.js";
-import { getAllPosts, getTag, tagUrl, toListItem } from "#lib/server/content.js";
+import { getAllPosts, getAllTags, getTag, tagUrl, toListItem } from "#lib/server/content.js";
+
+/** Every tag page is built, like every category page, so the sitemap never lists one that is missing. */
+export const entries: EntryGenerator = () =>
+    getAllTags().flatMap((tag) =>
+        locales.map((lang) => ({ tag: tag.id, ...(lang === defaultLocale ? {} : { lang }) })),
+    );
 
 export const load: PageServerLoad = ({ params }) => {
     const lang = (params.lang ?? defaultLocale) as Locale;

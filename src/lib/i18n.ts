@@ -43,6 +43,7 @@ const messages = {
     all: { vi: "Tất cả", en: "All" },
     postsCount: { vi: "{n} bài", en: "{n} posts" },
     emptyFilter: { vi: "Chưa có bài nào trong mục này.", en: "No posts in this section yet." },
+    noPostsYet: { vi: "Chưa có bài viết nào.", en: "No posts yet." },
     clearFilter: { vi: "Bỏ lọc", en: "Clear filter" },
     topics: { vi: "Chủ đề", en: "Topics" },
     seeAll: { vi: "Xem tất cả", en: "See all" },

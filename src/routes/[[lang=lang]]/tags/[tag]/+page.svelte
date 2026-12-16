@@ -15,9 +15,15 @@
     <Breadcrumbs items={data.breadcrumbs} {lang} />
     <h1 class="mt-3 mb-1 text-3xl font-bold">#{data.name}</h1>
     <p class="text-base-content/60 mb-6 text-sm">{t(lang, "postsCount", { n: data.items.length })}</p>
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {#each data.items as item (item.key)}
-            <PostCard {item} {lang} />
-        {/each}
-    </div>
+    {#if data.items.length}
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {#each data.items as item (item.key)}
+                <PostCard {item} {lang} />
+            {/each}
+        </div>
+    {:else}
+        <div class="border-base-300 rounded-box border border-dashed p-8 text-center">
+            <p class="text-base-content/70">{t(lang, "noPostsYet")}</p>
+        </div>
+    {/if}
 </div>

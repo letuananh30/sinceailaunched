@@ -1,5 +1,7 @@
 # Flat tags that cut across categories. A post may only use tags listed here,
 # so the same idea never appears under two spellings. Tag ids must not reuse a category id.
+# Editable in the CMS (Danh mục và thẻ); it rewrites this file but keeps this comment block.
+
 - { id: chatgpt, label: { vi: ChatGPT, en: ChatGPT } }
 - { id: agents, label: { vi: AI agent, en: AI agents } }
 - { id: automation, label: { vi: Tự động hóa, en: Automation } }

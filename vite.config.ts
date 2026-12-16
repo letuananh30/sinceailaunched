@@ -29,6 +29,11 @@ export default defineConfig({
             prerender: {
                 entries: ["*", "/en/", "/rss.xml", "/en/rss.xml", "/sitemap.xml", "/ads.txt"],
                 handleMissingId: "warn",
+                // The CMS can delete every post, and then the post route has nothing to build. It is the only
+                // route allowed to go unseen: its entries() list every post, so it is unseen only when there are none.
+                handleUnseenRoutes: ({ routes, message }) => {
+                    if (routes.some((route) => route !== "/[[lang=lang]]/posts/[slug]")) throw new Error(message);
+                },
             },
             // Sent as a <meta> tag (GitHub Pages cannot set headers). SvelteKit adds hashes for its own
             // inline bootstrap script, so every other script must be a file from an allowed host.

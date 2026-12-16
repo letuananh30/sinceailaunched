@@ -24,6 +24,7 @@
     };
 
     const MAX_RESULTS = 20;
+    const POST_PATH = /^(\/[a-z]{2})?\/posts\//;
     let pagefind: Pagefind | null = null;
     let unavailable = $state(false);
     let query = $state("");
@@ -35,6 +36,7 @@
         const params = new URL(window.location.href).searchParams;
         query = params.get("q") ?? "";
         category = params.get("category");
+        if (!data.hasPosts) return;
         try {
             // Built by `pagefind --site build`; absent in `vite dev`, so the import is resolved at runtime.
             const bundle = "/pagefind/pagefind.js";
@@ -78,7 +80,9 @@
             .map((r) => {
                 const path = new URL(r.url, window.location.origin).pathname;
                 return { ...r, url: path, lang: localeFromPath(path) };
-            });
+            })
+            // With no post on the site Pagefind finds no data-pagefind-body and indexes every page instead
+            .filter((r) => POST_PATH.test(r.url));
         // Same rule as the lists: the other language only shows when the post has no version in this one.
         const ownKeys = new Set(matched.filter((r) => r.lang === lang).map((r) => r.meta.key));
         results = matched.filter((r) => r.lang === lang || !ownKeys.has(r.meta.key)).slice(0, MAX_RESULTS);
@@ -96,7 +100,9 @@
 <div class="container max-w-3xl py-8">
     <h1 class="mb-4 text-3xl font-bold">{t(lang, "search")}</h1>
 
-    {#if unavailable}
+    {#if !data.hasPosts}
+        <p class="text-base-content/70">{t(lang, "noPostsYet")}</p>
+    {:else if unavailable}
         <p class="alert">{t(lang, "searchUnavailable")}</p>
     {:else}
         <label class="input input-lg w-full">

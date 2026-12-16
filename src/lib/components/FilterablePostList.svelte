@@ -63,10 +63,13 @@
 
 {#if filtered.length === 0}
     <div class="border-base-300 rounded-box border border-dashed p-8 text-center">
-        <p class="text-base-content/70">{t(lang, "emptyFilter")}</p>
-        <button type="button" class="btn btn-quiet mt-3" onclick={() => choose(null)}>
-            {t(lang, "clearFilter")}
-        </button>
+        <!-- With no filter on there is nothing to clear: the section simply has no posts yet -->
+        <p class="text-base-content/70">{t(lang, selected ? "emptyFilter" : "noPostsYet")}</p>
+        {#if selected}
+            <button type="button" class="btn btn-quiet mt-3" onclick={() => choose(null)}>
+                {t(lang, "clearFilter")}
+            </button>
+        {/if}
     </div>
 {:else}
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
