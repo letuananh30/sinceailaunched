@@ -1,8 +1,8 @@
 <script lang="ts">
     import LanguageSwitch from "./LanguageSwitch.svelte";
     import Logo from "./Logo.svelte";
-    import { type Locale, localize, t } from "$lib/i18n";
-    import type { Alternates, NavNode } from "$lib/types";
+    import { type Locale, localize, t } from "#lib/i18n.js";
+    import type { Alternates, NavNode } from "#lib/types.js";
 
     let { lang, nav, alternates }: { lang: Locale; nav: NavNode[]; alternates: Alternates } = $props();
 </script>

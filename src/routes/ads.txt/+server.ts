@@ -1,6 +1,6 @@
 import type { RequestHandler } from "./$types";
 
-import { adsEnabled, config } from "$lib/config";
+import { adsEnabled, config } from "#lib/config.js";
 
 export const prerender = true;
 

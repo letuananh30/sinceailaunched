@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { config, newsletterEnabled } from "$lib/config";
-    import { type Locale, t } from "$lib/i18n";
+    import { config, newsletterEnabled } from "#lib/config.js";
+    import { type Locale, t } from "#lib/i18n.js";
 
     let { lang }: { lang: Locale } = $props();
 

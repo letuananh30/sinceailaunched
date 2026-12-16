@@ -1,7 +1,7 @@
 import type { RequestHandler } from "./$types";
 
-import { defaultLocale, type Locale, localize, siteUrl, t } from "$lib/i18n";
-import { getAllPosts } from "$lib/server/content";
+import { defaultLocale, type Locale, localize, siteUrl, t } from "#lib/i18n.js";
+import { getAllPosts } from "#lib/server/content.js";
 
 export const prerender = true;
 

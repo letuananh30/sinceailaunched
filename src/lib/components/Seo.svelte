@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { defaultLocale, type Locale, siteUrl } from "$lib/i18n";
-    import { jsonLdScript } from "$lib/json-ld";
-    import type { Alternates } from "$lib/types";
+    import { defaultLocale, type Locale, siteUrl } from "#lib/i18n.js";
+    import { jsonLdScript } from "#lib/json-ld.js";
+    import type { Alternates } from "#lib/types.js";
 
     type Props = {
         lang: Locale;

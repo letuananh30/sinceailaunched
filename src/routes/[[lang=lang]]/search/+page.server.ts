@@ -1,7 +1,7 @@
 import type { PageServerLoad } from "./$types";
 
-import { defaultLocale, type Locale, localize, locales } from "$lib/i18n";
-import { getCategoryTree } from "$lib/server/content";
+import { defaultLocale, type Locale, localize, locales } from "#lib/i18n.js";
+import { getCategoryTree } from "#lib/server/content.js";
 
 export const load: PageServerLoad = ({ params }) => {
     const lang = (params.lang ?? defaultLocale) as Locale;

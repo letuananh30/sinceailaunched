@@ -1,9 +1,9 @@
 <script lang="ts">
     import { onMount } from "svelte";
 
-    import { replaceState } from "$app/navigation";
-    import Seo from "$lib/components/Seo.svelte";
-    import { type Locale, localeBadge, localeFromPath, locales, t } from "$lib/i18n";
+    import { goto } from "$app/navigation";
+    import Seo from "#lib/components/Seo.svelte";
+    import { type Locale, localeBadge, localeFromPath, locales, t } from "#lib/i18n.js";
 
     let { data } = $props();
     let lang = $derived(data.lang);
@@ -57,7 +57,7 @@
         else url.searchParams.delete("q");
         if (category) url.searchParams.set("category", category);
         else url.searchParams.delete("category");
-        replaceState(url, {});
+        goto(url, { shallow: true, replace: true, reset: false, state: {} });
 
         if (!query.trim()) {
             results = [];

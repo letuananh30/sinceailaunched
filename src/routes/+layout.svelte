@@ -9,7 +9,7 @@
     import vi400 from "@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2?url";
     import vi600 from "@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-600-normal.woff2?url";
     import vi700 from "@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-700-normal.woff2?url";
-    import "$lib/styles/app.css";
+    import "#lib/styles/app.css";
 
     let { children } = $props();
 

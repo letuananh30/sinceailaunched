@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { siteUrl } from "$lib/i18n";
-    import { jsonLdScript } from "$lib/json-ld";
+    import { siteUrl } from "#lib/i18n.js";
+    import { jsonLdScript } from "#lib/json-ld.js";
 
     let { items }: { items: { label: string; url: string }[] } = $props();
 

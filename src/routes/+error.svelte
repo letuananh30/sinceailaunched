@@ -1,6 +1,6 @@
 <script lang="ts">
     import { page } from "$app/state";
-    import { localeFromPath, localize, t } from "$lib/i18n";
+    import { localeFromPath, localize, t } from "#lib/i18n.js";
 
     let lang = $derived(localeFromPath(page.url.pathname));
 </script>

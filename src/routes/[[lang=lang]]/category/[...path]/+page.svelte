@@ -1,8 +1,8 @@
 <script lang="ts">
-    import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
-    import FilterablePostList from "$lib/components/FilterablePostList.svelte";
-    import Seo from "$lib/components/Seo.svelte";
-    import { t } from "$lib/i18n";
+    import Breadcrumbs from "#lib/components/Breadcrumbs.svelte";
+    import FilterablePostList from "#lib/components/FilterablePostList.svelte";
+    import Seo from "#lib/components/Seo.svelte";
+    import { t } from "#lib/i18n.js";
 
     let { data } = $props();
     let lang = $derived(data.lang);

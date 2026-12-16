@@ -2,7 +2,7 @@ import { error } from "@sveltejs/kit";
 
 import type { PageServerLoad } from "./$types";
 
-import { defaultLocale, type Locale, localize, siteUrl, t } from "$lib/i18n";
+import { defaultLocale, type Locale, localize, siteUrl, t } from "#lib/i18n.js";
 import {
     categoryTrail,
     categoryUrl,
@@ -11,7 +11,7 @@ import {
     postAlternates,
     relatedPosts,
     tagUrl,
-} from "$lib/server/content";
+} from "#lib/server/content.js";
 
 export const load: PageServerLoad = ({ params }) => {
     const lang = (params.lang ?? defaultLocale) as Locale;
