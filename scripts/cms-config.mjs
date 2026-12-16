@@ -1,0 +1,146 @@
+// Writes static/admin/config.yml for Sveltia CMS.
+// Category and tag choices are generated from src/content/*.yml, so the CMS offers exactly
+// what the build accepts. Runs before `dev` and `build`; edit this script, not the output.
+import { readFileSync, writeFileSync } from "node:fs";
+import { parse, stringify } from "yaml";
+
+/** GitHub repository the CMS commits to ("owner/name"). Local repository mode works without it. */
+const REPO = process.env.CMS_REPO ?? "letuananh30/sinceailaunched";
+
+const categories = parse(readFileSync("src/content/categories.yml", "utf8"));
+const tags = parse(readFileSync("src/content/tags.yml", "utf8"));
+
+const categoryOptions = [];
+const walk = (nodes, trail) => {
+    for (const node of nodes) {
+        const path = [...trail, node.label.vi];
+        categoryOptions.push({ label: path.join(" › "), value: node.id });
+        if (node.children) walk(node.children, path);
+    }
+};
+walk(categories, []);
+
+const shared = { i18n: "duplicate" };
+const SLUG_PATTERN = ["^[a-z0-9]+(-[a-z0-9]+)*$", "Chữ thường không dấu, số, nối bằng dấu gạch ngang"];
+
+const config = {
+    backend: { name: "github", repo: REPO, branch: "main" },
+    media_folder: "static/images/uploads",
+    public_folder: "/images/uploads",
+    i18n: {
+        structure: "multiple_files",
+        locales: ["vi", "en"],
+        default_locale: "vi",
+        initial_locales: "all",
+    },
+    collections: [
+        {
+            name: "posts",
+            label: "Bài viết",
+            label_singular: "Bài viết",
+            folder: "src/content/posts",
+            path: "{{slug}}/index",
+            slug: "{{fields.key}}",
+            extension: "md",
+            format: "frontmatter",
+            create: true,
+            i18n: true,
+            summary: "{{fields.title}} ({{fields.date}})",
+            sortable_fields: ["date", "title"],
+            fields: [
+                {
+                    label: "Mã bài",
+                    name: "key",
+                    widget: "string",
+                    pattern: SLUG_PATTERN,
+                    hint: "Tên thư mục của bài, ví dụ ai-va-viec-lam. Không đổi sau khi đăng.",
+                    ...shared,
+                },
+                {
+                    label: "Tiêu đề",
+                    name: "title",
+                    widget: "string",
+                    required: false,
+                    i18n: true,
+                    hint: "Để trống nếu bài chưa có bản ngôn ngữ này; bài vẫn hiện ở ngôn ngữ kia, kèm nhãn.",
+                },
+                {
+                    label: "Đường dẫn URL",
+                    name: "slug",
+                    widget: "string",
+                    required: false,
+                    i18n: true,
+                    pattern: SLUG_PATTERN,
+                    hint: "Phần cuối của URL, ví dụ viec-lam-cho-nguoi-moi. Không đổi sau khi đăng.",
+                },
+                {
+                    label: "Tóm tắt",
+                    name: "summary",
+                    widget: "text",
+                    required: false,
+                    i18n: true,
+                    pattern: ["^[\\s\\S]{40,200}$", "Từ 40 đến 200 ký tự"],
+                    hint: "Hiện dưới tiêu đề, trên thẻ bài và làm mô tả cho Google.",
+                },
+                {
+                    label: "Category",
+                    name: "category",
+                    widget: "select",
+                    options: categoryOptions,
+                    dropdown_threshold: 1,
+                    ...shared,
+                },
+                {
+                    label: "Tags",
+                    name: "tags",
+                    widget: "select",
+                    multiple: true,
+                    required: false,
+                    options: tags.map((tag) => ({ label: tag.label.vi, value: tag.id })),
+                    dropdown_threshold: 1,
+                    ...shared,
+                },
+                { label: "Ngày đăng", name: "date", widget: "datetime", type: "date", default: "{{now}}", ...shared },
+                {
+                    label: "Ngày cập nhật",
+                    name: "updated",
+                    widget: "datetime",
+                    type: "date",
+                    required: false,
+                    ...shared,
+                },
+                {
+                    label: "Chọn lọc",
+                    name: "featured",
+                    widget: "boolean",
+                    default: false,
+                    required: false,
+                    hint: "Hiện trong khối Chọn lọc trên trang chủ.",
+                    ...shared,
+                },
+                {
+                    label: "Thứ tự chọn lọc",
+                    name: "featuredOrder",
+                    widget: "number",
+                    value_type: "int",
+                    required: false,
+                    ...shared,
+                },
+                {
+                    label: "Bản nháp",
+                    name: "draft",
+                    widget: "boolean",
+                    default: false,
+                    required: false,
+                    hint: "Bản nháp không được đăng lên site.",
+                    ...shared,
+                },
+                { label: "Nội dung", name: "body", widget: "markdown", required: false, i18n: true },
+            ],
+        },
+    ],
+};
+
+const header = "# Generated by scripts/cms-config.mjs from src/content/*.yml. Do not edit by hand.\n";
+writeFileSync("static/admin/config.yml", header + stringify(config, { lineWidth: 0, aliasDuplicateObjects: false }));
+console.log(`cms-config: ${categoryOptions.length} categories, ${tags.length} tags`);

@@ -1,0 +1,57 @@
+{
+    "name": "sinceailaunched",
+    "description": "Analysis of what changed since AI launched.",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "homepage": "https://sinceailaunched.com/",
+    "scripts": {
+        "cms": "node scripts/cms-config.mjs",
+        "predev": "node scripts/cms-config.mjs",
+        "dev": "vite dev",
+        "prebuild": "node scripts/cms-config.mjs",
+        "build": "vite build && pagefind --site build",
+        "preview": "vite preview",
+        "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+        "format": "prettier --write .",
+        "test": "node --experimental-strip-types --test tests/*.test.ts"
+    },
+    "engines": {
+        "node": ">=20.19.0"
+    },
+    "devDependencies": {
+        "@fontsource/be-vietnam-pro": "^5.2.5",
+        "@iconify-json/lucide": "^1.2.121",
+        "@iconify/tailwind4": "^1.2.3",
+        "@resvg/resvg-js": "^2.6.2",
+        "@sveltejs/adapter-static": "^3.0.8",
+        "@sveltejs/kit": "^2.70.4",
+        "@sveltejs/vite-plugin-svelte": "^7.2.0",
+        "@tailwindcss/typography": "^0.5.16",
+        "@tailwindcss/vite": "^4.3.3",
+        "@types/node": "^22.20.8",
+        "@types/sanitize-html": "^2.16.2",
+        "daisyui": "^5.7.14",
+        "marked": "^15.0.12",
+        "pagefind": "^1.6.0",
+        "prettier": "^3.9.6",
+        "prettier-plugin-svelte": "^4.1.1",
+        "prettier-plugin-tailwindcss": "^0.8.1",
+        "satori": "^0.65.0",
+        "svelte": "^5.56.8",
+        "svelte-check": "^4.7.4",
+        "tailwindcss": "^4.3.3",
+        "typescript": "^5.9.3",
+        "vite": "^8.2.0",
+        "yaml": "^2.8.1",
+        "zod": "^4.4.3"
+    },
+    "dependencies": {
+        "htmlparser2": "^12.0.0",
+        "sanitize-html": "^2.18.2"
+    },
+    "overrides": {
+        "postcss-selector-parser": "^6.1.6",
+        "css-what": "^8.1.0"
+    }
+}

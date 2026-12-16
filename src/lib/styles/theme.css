@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* Page gutter that grows with the screen */
+@utility container {
+    margin-inline: auto;
+    padding-inline: 1rem;
+    @media (width >= 48rem) {
+        padding-inline: 2rem;
+    }
+    @media (width >= 64rem) {
+        padding-inline: 3rem;
+    }
+}
+
+/*
+ * `dark:` follows the theme switch when the reader picked one (data-theme on <html>),
+ * otherwise the operating system preference.
+ */
+@custom-variant dark {
+    &:where([data-theme="dark"], [data-theme="dark"] *) {
+        @slot;
+    }
+    @media (prefers-color-scheme: dark) {
+        &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+            @slot;
+        }
+    }
+}
+
+@plugin "daisyui" {
+    themes: false;
+    exclude: rootscrollgutter;
+}
+
+@plugin "daisyui/theme" {
+    name: "light";
+    default: true;
+    color-scheme: light;
+
+    --color-base-100: #ffffff;
+    --color-base-200: #f3f5f7;
+    --color-base-300: #e2e6ea;
+    --color-base-content: #18202a;
+    --color-primary: #1d6fe0;
+    --color-primary-content: #ffffff;
+    --color-secondary: #7c4dcc;
+    --color-secondary-content: #ffffff;
+    --color-accent: #0f9d9a;
+    --color-accent-content: #ffffff;
+    --color-neutral: #1f2933;
+    --color-neutral-content: #f5f7fa;
+    --color-info: #0b8fc6;
+    --color-info-content: #ffffff;
+    --color-success: #15803d;
+    --color-success-content: #ffffff;
+    --color-warning: #c26a05;
+    --color-warning-content: #ffffff;
+    --color-error: #c81e3a;
+    --color-error-content: #ffffff;
+
+    --radius-selector: 0.375rem;
+    --radius-field: 0.375rem;
+    --radius-box: 0.5rem;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+    name: "dark";
+    prefersdark: true;
+    color-scheme: dark;
+
+    --color-base-100: #14181d;
+    --color-base-200: #1c2128;
+    --color-base-300: #2a3038;
+    --color-base-content: #e8edf2;
+    --color-primary: #4b93ff;
+    --color-primary-content: #0b1220;
+    --color-secondary: #a67cf0;
+    --color-secondary-content: #0b1220;
+    --color-accent: #2cc4c0;
+    --color-accent-content: #0b1220;
+    --color-neutral: #d5dbe1;
+    --color-neutral-content: #14181d;
+    --color-info: #38b6ec;
+    --color-info-content: #0b1220;
+    --color-success: #34c46b;
+    --color-success-content: #0b1220;
+    --color-warning: #f0a33a;
+    --color-warning-content: #0b1220;
+    --color-error: #f0566f;
+    --color-error-content: #0b1220;
+
+    --radius-selector: 0.375rem;
+    --radius-field: 0.375rem;
+    --radius-box: 0.5rem;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}

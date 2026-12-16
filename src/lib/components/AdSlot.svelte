@@ -1,0 +1,31 @@
+<script lang="ts">
+    import { adsEnabled, config } from "$lib/config";
+    import { type Locale, t } from "$lib/i18n";
+
+    type Props = { lang: Locale; placement: keyof typeof config.adsense.slots; height?: number };
+    let { lang, placement, height = 250 }: Props = $props();
+
+    let slotId = $derived(config.adsense.slots[placement]);
+    let live = $derived(adsEnabled() && slotId !== "");
+</script>
+
+<!-- The box keeps its size before the ad loads, so the text below never jumps (no layout shift) -->
+<aside
+    data-pagefind-ignore
+    class="not-prose border-base-300 bg-base-200/50 text-base-content/40 my-8 flex flex-col items-stretch justify-center rounded-box border border-dashed text-xs tracking-wide uppercase"
+    style:min-height="{height}px"
+    aria-label={t(lang, "ad")}>
+    {#if live}
+        <span class="px-2 pt-1 text-[10px]">{t(lang, "ad")}</span>
+        <ins
+            class="adsbygoogle"
+            style="display:block"
+            style:min-height="{height - 20}px"
+            data-ad-client={config.adsense.client}
+            data-ad-slot={slotId}
+            data-ad-format="auto"
+            data-full-width-responsive="true"></ins>
+    {:else}
+        <span class="text-center">{t(lang, "ad")}</span>
+    {/if}
+</aside>

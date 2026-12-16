@@ -1,0 +1,31 @@
+name: CI
+
+on:
+    pull_request:
+    push:
+        branches: [main]
+
+permissions:
+    contents: read
+
+jobs:
+    verify:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+            - run: npm ci
+            - name: Security tests (content sanitizer)
+              run: npm test
+            - name: Type check
+              run: npm run check
+            - name: Build (also validates every article)
+              run: npm run build
+            - name: Dependency audit
+              # High findings in SvelteKit 2 are server-only and unreachable on a static site; see SECURITY.md.
+              run: npm audit --audit-level=critical

@@ -1,0 +1,54 @@
+# Category tree, at most 3 levels. Menu, breadcrumbs and category pages are built from this file.
+# id: stable key used in posts (meta.yml -> category). slug: URL segment, never translated.
+- id: work
+  slug: work
+  label: { vi: Công việc, en: Work }
+  children:
+    - id: jobs
+      slug: jobs
+      label: { vi: Việc làm, en: Jobs }
+      children:
+        - { id: hiring, slug: hiring, label: { vi: Tuyển dụng, en: Hiring } }
+        - { id: layoffs, slug: layoffs, label: { vi: Cắt giảm, en: Layoffs } }
+        - { id: freelance, slug: freelance, label: { vi: Freelance, en: Freelance } }
+    - id: skills
+      slug: skills
+      label: { vi: Kỹ năng, en: Skills }
+      children:
+        - { id: coding, slug: coding, label: { vi: Lập trình, en: Coding } }
+        - { id: writing, slug: writing, label: { vi: Viết, en: Writing } }
+    - { id: productivity, slug: productivity, label: { vi: Năng suất, en: Productivity } }
+- id: education
+  slug: education
+  label: { vi: Giáo dục, en: Education }
+  children:
+    - { id: schools, slug: schools, label: { vi: Trường học, en: Schools } }
+    - { id: self-learning, slug: self-learning, label: { vi: Tự học, en: Self-learning } }
+- id: media
+  slug: media
+  label: { vi: Truyền thông, en: Media }
+  children:
+    - { id: news, slug: news, label: { vi: Báo chí, en: News } }
+    - id: creativity
+      slug: creativity
+      label: { vi: Sáng tạo, en: Creativity }
+      children:
+        - { id: art, slug: art, label: { vi: Hội họa, en: Art } }
+        - { id: music, slug: music, label: { vi: Âm nhạc, en: Music } }
+- id: business
+  slug: business
+  label: { vi: Kinh doanh, en: Business }
+  children:
+    - { id: startups, slug: startups, label: { vi: Startup, en: Startups } }
+    - { id: big-tech, slug: big-tech, label: { vi: Big Tech, en: Big Tech } }
+- id: society
+  slug: society
+  label: { vi: Xã hội, en: Society }
+  children:
+    - id: law
+      slug: law
+      label: { vi: Pháp luật, en: Law }
+      children:
+        - { id: copyright, slug: copyright, label: { vi: Bản quyền, en: Copyright } }
+        - { id: regulation, slug: regulation, label: { vi: Quy định, en: Regulation } }
+    - { id: ethics, slug: ethics, label: { vi: Đạo đức, en: Ethics } }

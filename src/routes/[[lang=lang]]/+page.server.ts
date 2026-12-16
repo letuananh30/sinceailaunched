@@ -1,0 +1,36 @@
+import type { PageServerLoad } from "./$types";
+
+import { defaultLocale, type Locale, localize, locales } from "$lib/i18n";
+import { categoryUrl, getAllPosts, getCategoryTree, toListItem } from "$lib/server/content";
+
+const LAUNCH_DATE = Date.UTC(2022, 10, 30);
+
+export const load: PageServerLoad = ({ params }) => {
+    const lang = (params.lang ?? defaultLocale) as Locale;
+    const posts = getAllPosts();
+
+    const featured = posts
+        .filter((post) => post.featured)
+        .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99))
+        .slice(0, 4)
+        .map((post) => toListItem(post, lang));
+
+    const latest = posts.map((post) => toListItem(post, lang));
+
+    const topics = getCategoryTree().map((node) => ({
+        id: node.id,
+        label: node.label[lang],
+        url: categoryUrl(lang, node),
+        count: latest.filter((item) => item.categoryPath.includes(node.id)).length,
+        children: node.children.map((child) => child.label[lang]),
+    }));
+
+    return {
+        featured,
+        latest,
+        topics,
+        filterOptions: topics.map(({ id, label }) => ({ id, label })),
+        daysSinceLaunch: Math.floor((Date.now() - LAUNCH_DATE) / 86_400_000),
+        alternates: Object.fromEntries(locales.map((code) => [code, localize(code, "/")])),
+    };
+};

@@ -1,0 +1,58 @@
+/* Root styling: Tailwind, daisyUI and the two site themes */
+@import "./theme.css";
+
+@plugin "@tailwindcss/typography";
+
+@plugin "@iconify/tailwind4" {
+    prefixes: lucide;
+}
+
+/*
+ * Metric-matched fallback: until Be Vietnam Pro arrives, text is drawn with a local font scaled to
+ * the same width and line height, so the swap does not reflow the page.
+ * Ratios were measured in the browser against Arial (regular 1.0787, bold 1.0445);
+ * Be Vietnam Pro's ascent/descent are 1.00/0.27 em, divided by the size adjustment.
+ */
+@font-face {
+    font-family: "BVP Fallback";
+    src: local("Arial"), local("ArialMT"), local("Roboto");
+    font-weight: 400;
+    size-adjust: 107.87%;
+    ascent-override: 92.7%;
+    descent-override: 25.03%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: "BVP Fallback";
+    src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold");
+    font-weight: 700;
+    size-adjust: 104.45%;
+    ascent-override: 95.74%;
+    descent-override: 25.85%;
+    line-gap-override: 0%;
+}
+
+@theme {
+    --font-sans: "Be Vietnam Pro", "BVP Fallback", system-ui, sans-serif;
+}
+
+body {
+    @apply bg-base-100 text-base-content font-sans text-base antialiased;
+}
+
+/* Long-form reading: about 70 characters per line, larger type */
+.article-body {
+    @apply prose prose-lg dark:prose-invert max-w-[70ch];
+    --tw-prose-links: var(--color-primary);
+}
+
+.article-body :where(h2, h3) {
+    scroll-margin-top: 5rem;
+}
+
+/* Desktop mega menu opens on hover and on keyboard focus */
+.mega-item:hover > .mega-panel,
+.mega-item:focus-within > .mega-panel {
+    @apply visible translate-y-0 opacity-100;
+}
