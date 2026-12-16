@@ -40,3 +40,11 @@ test("keeps normal article markup", () => {
     assert.ok(cleaned.includes('<a href="/posts/x/">'), "internal links stay untouched");
     assert.ok(cleaned.includes('class="language-ts"'));
 });
+
+test("a look-alike domain is treated as external", () => {
+    const cleaned = cleanHtml(
+        '<a href="https://sinceailaunched.com.evil.example/x">a</a><a href="https://sinceailaunched.com/posts/x/">b</a>',
+    );
+    assert.ok(cleaned.includes('href="https://sinceailaunched.com.evil.example/x" rel="noopener noreferrer nofollow"'));
+    assert.ok(cleaned.includes('<a href="https://sinceailaunched.com/posts/x/">b</a>'));
+});

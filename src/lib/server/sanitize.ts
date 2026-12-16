@@ -66,6 +66,18 @@ export const findViolations = (html: string): string[] => {
     return [...new Set(found)];
 };
 
+const SITE_HOSTS = new Set(["sinceailaunched.com", "www.sinceailaunched.com"]);
+
+/** Compares the parsed host, so "https://sinceailaunched.com.evil.example" counts as external. */
+const isExternal = (href: string) => {
+    if (!/^https?:\/\//i.test(href)) return false;
+    try {
+        return !SITE_HOSTS.has(new URL(href).hostname.toLowerCase());
+    } catch {
+        return true;
+    }
+};
+
 export const cleanHtml = (html: string) =>
     sanitizeHtml(html, {
         allowedTags: ALLOWED_TAGS,
@@ -77,7 +89,7 @@ export const cleanHtml = (html: string) =>
         transformTags: {
             // External links open safely and pass no ranking credit to unknown sites
             a: (tagName, attribs) => {
-                const external = /^https?:\/\//i.test(attribs.href ?? "") && !/^https:\/\/sinceailaunched\.com/i.test(attribs.href ?? "");
+                const external = isExternal(attribs.href ?? "");
                 return { tagName, attribs: external ? { ...attribs, rel: "noopener noreferrer nofollow" } : attribs };
             },
             img: (tagName, attribs) => ({ tagName, attribs: { ...attribs, loading: "lazy" } }),
