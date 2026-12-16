@@ -19,6 +19,9 @@ export const load: PageServerLoad = ({ params }) => {
     if (!post) error(404, "Post not found");
     const tr = post.translations[lang]!;
     const trail = categoryTrail(post.categoryId);
+    const related = relatedPosts(post, lang);
+    const next = related.find((item) => item.contentLang === lang);
+    const organization = { "@type": "Organization", name: "Since AI Launched", url: siteUrl };
 
     return {
         post: {
@@ -30,6 +33,9 @@ export const load: PageServerLoad = ({ params }) => {
             readingMinutes: tr.readingMinutes,
             date: post.date,
             updated: post.updated,
+            author: post.author,
+            sources: post.sources,
+            takeaways: tr.takeaways,
         },
         postKey: post.key,
         topCategory: trail[0].id,
@@ -40,7 +46,8 @@ export const load: PageServerLoad = ({ params }) => {
             ...trail.map((node) => ({ label: node.label[lang], url: categoryUrl(lang, node) })),
             { label: tr.title, url: tr.url },
         ],
-        related: relatedPosts(post, lang),
+        next,
+        related: related.filter((item) => item !== next).slice(0, 3),
         alternates: postAlternates(post),
         jsonLd: {
             "@context": "https://schema.org",
@@ -52,8 +59,9 @@ export const load: PageServerLoad = ({ params }) => {
             dateModified: post.updated ?? post.date,
             mainEntityOfPage: `${siteUrl}${tr.url}`,
             image: `${siteUrl}/og/${post.key}/${lang}.png`,
-            publisher: { "@type": "Organization", name: "Since AI Launched", url: siteUrl },
-            author: { "@type": "Organization", name: "Since AI Launched", url: siteUrl },
+            publisher: organization,
+            author: post.author ? { "@type": "Person", name: post.author } : organization,
+            ...(post.sources.length ? { citation: post.sources.map((source) => source.url) } : {}),
             license: "https://creativecommons.org/licenses/by-nd/4.0/",
             copyrightHolder: { "@type": "Organization", name: "Since AI Launched" },
         },

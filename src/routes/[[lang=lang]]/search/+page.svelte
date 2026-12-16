@@ -2,8 +2,9 @@
     import { onMount } from "svelte";
 
     import { goto } from "$app/navigation";
+    import FilterChips from "#lib/components/FilterChips.svelte";
     import Seo from "#lib/components/Seo.svelte";
-    import { type Locale, localeBadge, localeFromPath, locales, t } from "#lib/i18n.js";
+    import { type Locale, localeFromPath, localeNameIn, locales, t } from "#lib/i18n.js";
 
     let { data } = $props();
     let lang = $derived(data.lang);
@@ -122,19 +123,8 @@
         </label>
         <p class="text-base-content/60 mt-2 text-sm">{t(lang, "searchHint")}</p>
 
-        <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter">
-            <button
-                type="button"
-                class={`btn btn-sm rounded-full ${category === null ? "btn-primary" : "btn-outline"}`}
-                aria-pressed={category === null}
-                onclick={() => pick(null)}>{t(lang, "all")}</button>
-            {#each data.categories as option (option.id)}
-                <button
-                    type="button"
-                    class={`btn btn-sm rounded-full ${category === option.id ? "btn-primary" : "btn-outline"}`}
-                    aria-pressed={category === option.id}
-                    onclick={() => pick(option.id)}>{option.label}</button>
-            {/each}
+        <div class="mt-4">
+            <FilterChips options={data.categories} selected={category} {lang} onpick={pick} />
         </div>
 
         <div class="mt-6" aria-live="polite">
@@ -145,11 +135,11 @@
                 <ul class="space-y-3">
                     {#each results as result (result.url)}
                         <li class="border-base-300 rounded-box border p-4">
-                            <a href={result.url} class="hover:text-primary font-semibold" lang={result.lang} data-sveltekit-reload>
+                            <a href={result.url} class="hover:link-mark font-serif text-lg font-bold" lang={result.lang} data-sveltekit-reload>
                                 {result.meta.title}
                             </a>
                             {#if result.lang !== lang}
-                                <span class="badge badge-outline badge-xs ms-1">{localeBadge[result.lang]}</span>
+                                <span class="text-base-content/70 ms-1 text-xs">{localeNameIn[lang][result.lang]}</span>
                             {/if}
                             <!-- eslint-disable-next-line svelte/no-at-html-tags -- excerpt comes from our own index, with <mark> highlights -->
                             <p class="text-base-content/70 [&_mark]:bg-primary/25 [&_mark]:text-base-content [&_mark]:rounded-sm mt-1 text-sm" lang={result.lang}>{@html result.excerpt}</p>

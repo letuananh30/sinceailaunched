@@ -37,7 +37,7 @@
         var text = document.createElement("span");
         text.textContent = texts.text;
         var open = document.createElement("a");
-        open.className = "link link-primary font-medium";
+        open.className = "link-mark font-medium whitespace-nowrap";
         open.href = url.pathname;
         open.hreflang = target;
         // Full load so <html lang> and the whole layout switch language
@@ -45,7 +45,7 @@
         open.textContent = texts.open;
         var close = document.createElement("button");
         close.type = "button";
-        close.className = "btn btn-ghost btn-xs ms-auto";
+        close.className = "btn btn-ghost btn-sm ms-auto";
         close.textContent = texts.dismiss;
         close.addEventListener("click", function () {
             box.hidden = true;

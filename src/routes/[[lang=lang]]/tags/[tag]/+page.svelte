@@ -12,7 +12,7 @@
 <Seo {lang} {title} description={`${title} · ${t(lang, "postsCount", { n: data.items.length })}`} alternates={data.alternates} />
 
 <div class="container py-8">
-    <Breadcrumbs items={data.breadcrumbs} />
+    <Breadcrumbs items={data.breadcrumbs} {lang} />
     <h1 class="mt-3 mb-1 text-3xl font-bold">#{data.name}</h1>
     <p class="text-base-content/60 mb-6 text-sm">{t(lang, "postsCount", { n: data.items.length })}</p>
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

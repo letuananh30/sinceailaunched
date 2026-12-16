@@ -11,6 +11,9 @@ export type CategoryNode = {
     children: CategoryNode[];
 };
 
+/** Where a claim in a post can be checked. */
+export type Source = { title: string; publisher: string; url: string };
+
 export type TocEntry = { id: string; text: string; depth: number };
 
 export type PostTranslation = {
@@ -23,6 +26,8 @@ export type PostTranslation = {
     bodyBefore: string;
     bodyAfter: string;
     toc: TocEntry[];
+    /** What the post means for the reader, in two or three sentences; empty when not written */
+    takeaways: string[];
 };
 
 /** A post as shown in a list, already resolved for the page language. */
@@ -35,7 +40,9 @@ export type ListItem = {
     url: string;
     date: string;
     readingMinutes: number;
-    category: { id: string; label: string; url: string };
+    takeaways: string[];
+    /** topLabel names the top-level category the filters use; absent when the post sits directly in it */
+    category: { id: string; label: string; topLabel?: string; url: string };
     /** Category ids from the top level down to the post's own category */
     categoryPath: string[];
     tagIds: string[];

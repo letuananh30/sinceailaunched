@@ -1,8 +1,8 @@
 <script lang="ts">
-    import { siteUrl } from "#lib/i18n.js";
+    import { type Locale, siteUrl, t } from "#lib/i18n.js";
     import { jsonLdScript } from "#lib/json-ld.js";
 
-    let { items }: { items: { label: string; url: string }[] } = $props();
+    let { items, lang }: { items: { label: string; url: string }[]; lang: Locale } = $props();
 
     let ldJson = $derived(
         jsonLdScript({
@@ -23,11 +23,11 @@
     {@html ldJson}
 </svelte:head>
 
-<!-- On small screens only the first and last crumbs stay visible -->
-<nav class="breadcrumbs text-base-content/60 py-0 text-sm" aria-label="Breadcrumb">
+<!-- On small screens the current page is left out: the headline right below says it, and a long title would be cut off -->
+<nav class="breadcrumbs text-base-content/60 py-0 text-sm" aria-label={t(lang, "breadcrumb")}>
     <ul>
         {#each items as item, index (item.url)}
-            <li class={index > 0 && index < items.length - 1 ? "max-sm:hidden" : ""}>
+            <li class={index === items.length - 1 ? "max-sm:hidden" : ""}>
                 {#if index < items.length - 1}
                     <a href={item.url}>{item.label}</a>
                 {:else}

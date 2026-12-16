@@ -9,6 +9,7 @@
 
     let { data } = $props();
     let lang = $derived(data.lang);
+    let [lead, ...others] = $derived(data.featured);
 
     // The number is baked in at build time for crawlers, then refreshed for the reader's own clock.
     let days = $state(data.daysSinceLaunch);
@@ -19,41 +20,47 @@
 
 <Seo {lang} title="Since AI Launched" description={t(lang, "tagline")} alternates={data.alternates} />
 
-<section class="border-base-300 border-b">
-    <div class="container py-10 md:py-14">
-        <p class="text-primary text-5xl font-bold tabular-nums md:text-6xl">
-            {days.toLocaleString(lang === "vi" ? "vi-VN" : "en-US")}
+<!-- One short band: what the site is about, then straight to the posts -->
+<section>
+    <div class="container flex flex-col gap-4 pt-8 md:flex-row md:items-center md:justify-between md:gap-10 md:pt-10">
+        <h1 class="max-w-2xl text-3xl leading-tight text-balance md:text-4xl">{t(lang, "tagline")}</h1>
+        <p class="flex shrink-0 items-center gap-3">
+            <span class="bg-primary text-primary-content rounded-xl px-3 font-serif text-3xl font-bold tabular-nums md:text-4xl">{days.toLocaleString(lang === "vi" ? "vi-VN" : "en-US")}</span>
+            <span class="text-secondary max-w-44 text-sm">{t(lang, "daysSince")}</span>
         </p>
-        <p class="text-base-content/70 mt-1">{t(lang, "daysSince")}</p>
-        <h1 class="mt-6 max-w-2xl text-2xl font-semibold md:text-3xl">{t(lang, "tagline")}</h1>
     </div>
 </section>
 
-<div class="container space-y-14 py-10">
+<div class="container space-y-14 py-8">
     <section aria-labelledby="featured-heading">
-        <h2 id="featured-heading" class="mb-4 text-xl font-semibold">{t(lang, "featured")}</h2>
-        <div class="grid gap-4 md:grid-cols-2">
-            {#each data.featured as item (item.key)}
-                <PostCard {item} {lang} size="lg" />
-            {/each}
+        <h2 id="featured-heading" class="mb-4 text-2xl">{t(lang, "featured")}</h2>
+        <div class="grid gap-4 lg:grid-cols-3">
+            {#if lead}
+                <div class="lg:col-span-2"><PostCard item={lead} {lang} size="lead" /></div>
+            {/if}
+            <div class="grid gap-4 sm:max-lg:grid-cols-3">
+                {#each others as item (item.key)}
+                    <PostCard {item} {lang} size="sm" />
+                {/each}
+            </div>
         </div>
     </section>
 
     <section aria-labelledby="latest-heading">
-        <h2 id="latest-heading" class="mb-4 text-xl font-semibold">{t(lang, "latest")}</h2>
-        <FilterablePostList items={data.latest} options={data.filterOptions} {lang} />
+        <h2 id="latest-heading" class="mb-6 text-2xl md:text-3xl">{t(lang, "latest")}</h2>
+        <FilterablePostList items={data.latest} options={data.filterOptions} {lang} shownAbove={data.featured.map((item) => item.key)} />
     </section>
 
     <section aria-labelledby="topics-heading">
-        <h2 id="topics-heading" class="mb-4 text-xl font-semibold">{t(lang, "topics")}</h2>
+        <h2 id="topics-heading" class="mb-6 text-2xl md:text-3xl">{t(lang, "topics")}</h2>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {#each data.topics as topic (topic.id)}
-                <a href={topic.url} class="border-base-300 hover:border-primary/40 rounded-box border p-5 transition-colors">
+                <a href={topic.url} class="group bg-base-200 hover:bg-base-300 rounded-box p-6 transition-colors">
                     <div class="flex items-baseline justify-between">
-                        <span class="font-semibold">{topic.label}</span>
+                        <span class="group-hover:link-mark font-serif text-lg font-bold">{topic.label}</span>
                         <span class="text-base-content/60 text-sm">{t(lang, "postsCount", { n: topic.count })}</span>
                     </div>
-                    <p class="text-base-content/60 mt-1 text-sm">{topic.children.join(" · ")}</p>
+                    <p class="text-secondary mt-1 text-sm">{topic.children.join(" · ")}</p>
                 </a>
             {/each}
         </div>

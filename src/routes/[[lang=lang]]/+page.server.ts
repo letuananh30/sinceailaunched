@@ -15,6 +15,7 @@ export const load: PageServerLoad = ({ params }) => {
         .slice(0, 4)
         .map((post) => toListItem(post, lang));
 
+    // Every post: the list leaves out the featured ones itself, so filter counts stay complete
     const latest = posts.map((post) => toListItem(post, lang));
 
     const topics = getCategoryTree().map((node) => ({
