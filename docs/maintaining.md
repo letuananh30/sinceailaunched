@@ -83,6 +83,12 @@ differs between languages, a slug is reused, a summary is outside 40-200 charact
 - `src/content/categories.yml`: the menu tree, at most 3 levels. Slugs stay in English in every language.
 - `src/content/tags.yml`: flat tags; a tag id must not reuse a category id.
 
+Both can be edited in the CMS under **Danh mục và thẻ**, or by hand. The CMS rewrites the whole file on save
+(block style, its own quoting); only the comment block at the top survives, so keep notes there.
+The category and tag choices in the post form are generated at build time: after a change, wait for the
+deploy and reload the CMS. Renaming or deleting an id that a post still uses makes the build fail
+(the deploy stops and the site stays as it was); move those posts first.
+
 ## Services (src/lib/config.ts)
 
 Each service stays off until its value is filled in; nothing fake is shown meanwhile.

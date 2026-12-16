@@ -32,6 +32,106 @@ walk(categories, []);
 const shared = { i18n: "duplicate" };
 const SLUG_PATTERN = ["^[a-z0-9]+(-[a-z0-9]+)*$", "Chữ thường không dấu, số, nối bằng dấu gạch ngang"];
 
+/** Same limit as src/lib/server/content.ts: the form simply has no "children" below this level. */
+const MAX_CATEGORY_DEPTH = 3;
+
+const labelField = {
+    label: "Tên hiển thị",
+    name: "label",
+    widget: "object",
+    fields: [
+        { label: "Tiếng Việt", name: "vi", widget: "string" },
+        { label: "Tiếng Anh", name: "en", widget: "string" },
+    ],
+};
+
+/** One level of the category tree; each level nests the next, so the form mirrors categories.yml. */
+const categoryFields = (depth) => [
+    {
+        label: "Mã",
+        name: "id",
+        widget: "string",
+        pattern: SLUG_PATTERN,
+        hint: "Bài viết trỏ tới danh mục bằng mã này. Không đổi hay xóa khi còn bài dùng nó: site sẽ không build được.",
+    },
+    {
+        label: "Đường dẫn URL",
+        name: "slug",
+        widget: "string",
+        pattern: SLUG_PATTERN,
+        hint: "Một đoạn của URL, giữ tiếng Anh cho cả hai ngôn ngữ. Không đổi sau khi đăng.",
+    },
+    labelField,
+    ...(depth < MAX_CATEGORY_DEPTH
+        ? [
+              {
+                  label: depth === 1 ? "Danh mục con" : "Danh mục cấp 3",
+                  label_singular: "danh mục",
+                  name: "children",
+                  widget: "list",
+                  required: false,
+                  collapsed: true,
+                  summary: "{{label.vi}}",
+                  fields: categoryFields(depth + 1),
+              },
+          ]
+        : []),
+];
+
+/** Categories and tags live in two YAML files whose top level is a list, hence `root: true`. */
+const taxonomy = {
+    name: "taxonomy",
+    label: "Danh mục và thẻ",
+    description:
+        "Sau khi lưu, site build lại trong vài phút; tải lại trang CMS để thấy danh mục và thẻ mới trong ô chọn của bài viết.",
+    files: [
+        {
+            name: "categories",
+            label: "Danh mục",
+            file: "src/content/categories.yml",
+            fields: [
+                {
+                    label: "Danh mục",
+                    label_singular: "danh mục",
+                    name: "categories",
+                    widget: "list",
+                    root: true,
+                    collapsed: true,
+                    summary: "{{label.vi}}",
+                    hint: `Tối đa ${MAX_CATEGORY_DEPTH} cấp. Thứ tự ở đây là thứ tự trên menu.`,
+                    fields: categoryFields(1),
+                },
+            ],
+        },
+        {
+            name: "tags",
+            label: "Thẻ",
+            file: "src/content/tags.yml",
+            fields: [
+                {
+                    label: "Thẻ",
+                    label_singular: "thẻ",
+                    name: "tags",
+                    widget: "list",
+                    root: true,
+                    collapsed: true,
+                    summary: "{{label.vi}}",
+                    fields: [
+                        {
+                            label: "Mã",
+                            name: "id",
+                            widget: "string",
+                            pattern: SLUG_PATTERN,
+                            hint: "Cũng là đường dẫn URL của thẻ. Không trùng mã một danh mục; không đổi hay xóa khi còn bài dùng nó.",
+                        },
+                        labelField,
+                    ],
+                },
+            ],
+        },
+    ],
+};
+
 const config = {
     backend: { name: "github", repo: REPO, branch: "main", ...auth },
     media_folder: "static/images/uploads",
@@ -186,6 +286,7 @@ const config = {
                 { label: "Nội dung", name: "body", widget: "markdown", required: false, i18n: true },
             ],
         },
+        taxonomy,
     ],
 };
 
