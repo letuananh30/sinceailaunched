@@ -31,7 +31,6 @@ const everyLocale = (toPath: (lang: Locale) => string) =>
 export const GET: RequestHandler = () => {
     const urls = [
         entry(everyLocale((lang) => localize(lang, "/"))),
-        entry(everyLocale((lang) => localize(lang, "/about/"))),
         // Empty category and tag pages exist but are noindex, so they stay out of the sitemap too
         ...getAllCategories()
             .filter((node) => categoryHasPosts(node.id))

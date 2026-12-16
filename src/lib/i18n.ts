@@ -53,7 +53,6 @@ const messages = {
     filter: { vi: "Lọc theo chủ đề", en: "Filter by topic" },
     breadcrumb: { vi: "Vị trí trang", en: "Breadcrumb" },
     tags: { vi: "Thẻ", en: "Tags" },
-    about: { vi: "Giới thiệu", en: "About" },
     readNext: { vi: "Đọc tiếp", en: "Read next" },
     takeaways: { vi: "Ý nghĩa với bạn", en: "What it means for you" },
     sources: { vi: "Nguồn tham khảo", en: "Sources" },
