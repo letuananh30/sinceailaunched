@@ -5,7 +5,7 @@ import { z } from "zod";
 import categoriesSource from "../../content/categories.yml?raw";
 import tagsSource from "../../content/tags.yml?raw";
 import { type Locale, locales, localize, t } from "#lib/i18n.js";
-import { cleanHtml, findViolations } from "#lib/server/sanitize.js";
+import { cleanHtml, findViolations, linkProblem } from "#lib/server/sanitize.js";
 import type { CategoryNode, ListItem, PostTranslation, Source, TocEntry } from "#lib/types.js";
 
 /* ---------- Schemas: a broken content file fails the build with a readable message ---------- */
@@ -33,7 +33,13 @@ const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "date must be YYYY-MM-DD
 const sourceSchema = z.object({
     title: z.string().min(1),
     publisher: z.string().min(1),
-    url: z.string().regex(/^https:\/\/[^\s]+$/, "source url must start with https://"),
+    url: z
+        .string()
+        .regex(/^https:\/\/[^\s]+$/, "source url must start with https://")
+        .superRefine((url, ctx) => {
+            const problem = linkProblem(url);
+            if (problem) ctx.addIssue({ code: "custom", message: `source url: ${problem}` });
+        }),
 });
 
 /** Fields shared by every language file of a post; they must be identical across files. */

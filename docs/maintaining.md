@@ -75,6 +75,12 @@ In the body:
 `key`, `category`, `tags`, `date`, `updated`, `featured`, `featuredOrder`, `draft`, `author` and `sources` are shared: they must be
 identical in both files (the CMS keeps them in sync). Images go in `static/images/uploads/`.
 
+What the build refuses, so readers are never tracked or misled:
+
+- Images from other sites: upload them (png, jpg, webp, gif or avif; no SVG) instead of linking them.
+- Links that are `http://`, start with `//`, go through a shortener (bit.ly, tinyurl…), point at an IP address
+  or use a punycode (`xn--`) domain. Link the real `https://` page, in the body and in `sources`.
+
 The build fails with a message naming the file when a post uses an unknown category or tag, a shared field
 differs between languages, a slug is reused, a summary is outside 40-200 characters, or no language has a title.
 
