@@ -10,6 +10,14 @@ tags:
 date: 2026-12-10
 featured: true
 featuredOrder: 4
+takeaways:
+  - "Let AI make the first version; keep the final one for yourself."
+  - "Spend one full day a week talking to customers, without AI."
+  - "Get a professional for bookkeeping and tax: the legal responsibility is yours."
+sources:
+  - title: "Why startups fail, according to their founders"
+    publisher: "Fortune"
+    url: "https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/"
 ---
 
 Starting a small online business used to mean hiring for, or learning, a dozen skills: logo design, copywriting, building a website, answering customers, running ads, keeping the books. Now there is a new promise: **one person plus a few AI tools is enough.**

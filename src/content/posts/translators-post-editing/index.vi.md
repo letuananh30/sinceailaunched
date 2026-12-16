@@ -9,6 +9,14 @@ tags:
   - automation
 date: 2026-12-12
 featured: false
+takeaways:
+  - "Làm nghề dịch: định giá theo thời gian hoặc dự án, đừng để bị ép giá theo chữ."
+  - "Chọn một lĩnh vực mà sai một chữ phải trả giá đắt, như pháp lý hay y khoa."
+  - "Thuê dịch: bản máy nghe trôi chảy vẫn có thể sai nghĩa, nên cần người duyệt."
+sources:
+  - title: "SoA Survey UK: A third of translators and quarter of illustrators losing work to AI"
+    publisher: "European Writers' Council"
+    url: "https://europeanwriterscouncil.eu/soa-survey-uk-ai-2024/"
 ---
 
 Mười năm trước, câu đùa phổ biến trong giới dịch thuật là: "Cứ đưa vào Google Dịch, rồi trả tiền cho chúng tôi sửa lại." Giờ câu đùa ấy đã thành mô tả công việc.

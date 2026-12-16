@@ -9,6 +9,23 @@ tags:
 date: 2026-12-13
 featured: true
 featuredOrder: 2
+takeaways:
+  - "Đừng dựa vào mắt hay tai mình; hãy hỏi ai đăng đầu tiên."
+  - "Có người gọi xin tiền gấp thì hỏi mật khẩu gia đình trước khi chuyển."
+  - "Thấy mình tức giận hay hoảng sợ ngay lập tức thì dừng lại hai phút để kiểm tra."
+sources:
+  - title: "Alleged coordinator of faked Biden robocall slapped with $6M fine"
+    publisher: "New Hampshire Public Radio"
+    url: "https://www.nhpr.org/nh-news/2024-09-26/alleged-coordinator-of-biden-robocall-slapped-with-6m-fine"
+  - title: "Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud"
+    publisher: "FBI / IC3"
+    url: "https://www.ic3.gov/PSA/2024/PSA241203"
+  - title: "Scammers use AI to enhance their family emergency schemes"
+    publisher: "US Federal Trade Commission"
+    url: "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  - title: "Advancing digital content transparency and authenticity"
+    publisher: "C2PA"
+    url: "https://c2pa.org/"
 ---
 
 Tháng 1 năm 2024, cử tri bang New Hampshire (Mỹ) nhận được những cuộc gọi bằng giọng nói giống hệt Tổng thống Biden, khuyên họ đừng đi bầu sơ bộ. Đó không phải ông ấy. Đó là giọng nói được AI nhân bản, và việc tạo ra nó tốn rất ít công sức.

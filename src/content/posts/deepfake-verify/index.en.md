@@ -9,6 +9,23 @@ tags:
 date: 2026-12-13
 featured: true
 featuredOrder: 2
+takeaways:
+  - "Don't rely on your eyes or ears; ask who posted it first."
+  - "If a caller needs money urgently, ask for the family password before you send any."
+  - "If it makes you angry or scared at once, stop and take two minutes to check."
+sources:
+  - title: "Alleged coordinator of faked Biden robocall slapped with $6M fine"
+    publisher: "New Hampshire Public Radio"
+    url: "https://www.nhpr.org/nh-news/2024-09-26/alleged-coordinator-of-biden-robocall-slapped-with-6m-fine"
+  - title: "Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud"
+    publisher: "FBI / IC3"
+    url: "https://www.ic3.gov/PSA/2024/PSA241203"
+  - title: "Scammers use AI to enhance their family emergency schemes"
+    publisher: "US Federal Trade Commission"
+    url: "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  - title: "Advancing digital content transparency and authenticity"
+    publisher: "C2PA"
+    url: "https://c2pa.org/"
 ---
 
 In January 2024, voters in New Hampshire got a phone call in what sounded like President Biden's voice, telling them not to vote in the primary. It wasn't him. It was a cloned voice, and it took very little to make.

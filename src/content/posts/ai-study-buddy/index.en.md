@@ -10,6 +10,17 @@ tags:
 date: 2026-12-15
 featured: true
 featuredOrder: 1
+takeaways:
+  - "To remember it, have the chatbot quiz you instead of handing you the solution."
+  - "Write your own answer first, then ask the AI to critique it."
+  - "Check anything important against the textbook: chatbots can be wrong and still sound sure."
+sources:
+  - title: "Repeated test-taking better for retention than repeated studying, research shows"
+    publisher: "Washington University in St. Louis"
+    url: "https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying-research-shows/"
+  - title: "Generative AI without guardrails can harm learning: Evidence from high school mathematics"
+    publisher: "PNAS (2025)"
+    url: "https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html"
 ---
 
 Picture two students revising the same probability chapter with the same chatbot. The first pastes in the problem, gets the solution, copies it down and goes to bed. The second types: *"Don't solve it for me. Ask me one step at a time, and only give a hint when I get it wrong."*

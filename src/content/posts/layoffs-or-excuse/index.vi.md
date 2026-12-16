@@ -9,6 +9,14 @@ tags:
   - entry-level
 date: 2026-12-14
 featured: false
+takeaways:
+  - "Đọc thông báo cắt giảm, hãy hỏi: AI làm thay, AI ngốn tiền, hay AI làm bình phong?"
+  - "Việc của bạn bị tự động hóa thật thì học cách giám sát và sửa sản phẩm của AI trong chính nghề đó."
+  - "Nếu chỉ là ngân sách đổi hướng, kỹ năng của bạn vẫn có giá ở công ty khác."
+sources:
+  - title: "AI layoffs are looking more and more like corporate fiction that's masking a darker reality, Oxford Economics suggests"
+    publisher: "Fortune"
+    url: "https://fortune.com/2026/01/07/ai-layoffs-convenient-corporate-fiction-true-false-oxford-economics-productivity/"
 ---
 
 "Nhằm tập trung nguồn lực cho chiến lược AI, chúng tôi buộc phải chia tay một số đồng nghiệp…"

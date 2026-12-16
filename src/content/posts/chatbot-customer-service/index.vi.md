@@ -9,6 +9,17 @@ tags:
   - automation
 date: 2026-12-09
 featured: false
+takeaways:
+  - "Là khách hàng: việc cần hoàn tiền hay xử lý ngoại lệ thì nên tìm người thật sớm."
+  - "Chatbot hứa điều gì về chính sách, hãy kiểm tra lại trên trang chính thức."
+  - "Là doanh nghiệp: để nút gặp người thật hiện ngay, và cho chatbot quyền làm những việc nhỏ."
+sources:
+  - title: "64% of people not happy about idea of AI-generated customer service"
+    publisher: "The Register"
+    url: "https://www.theregister.com/2024/07/09/gartner_simply_replacing_hold_music/"
+  - title: "Air Canada must pay B.C. man hundreds for chatbot error"
+    publisher: "Global News"
+    url: "https://globalnews.ca/news/10297307/air-canada-chatbot-error-bc-ruling/"
 ---
 
 Ai cũng từng trải qua: gọi tổng đài, nghe một giọng nói máy móc liệt kê chín lựa chọn, không cái nào đúng vấn đề của mình, và rồi bấm loạn phím 0 với hy vọng gặp được một con người.

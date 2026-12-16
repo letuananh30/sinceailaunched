@@ -11,6 +11,17 @@ tags:
 date: 2026-12-08
 featured: true
 featuredOrder: 3
+takeaways:
+  - "Những lần đầu, hãy ngồi dùng cùng con thay vì cấm hoặc để con tự mò."
+  - "Đặt một quy tắc: con viết câu trả lời của mình trước, rồi mới hỏi AI."
+  - "Đọc giới hạn độ tuổi của dịch vụ trước khi tạo tài khoản cho con."
+sources:
+  - title: "Terms of Use"
+    publisher: "OpenAI"
+    url: "https://openai.com/policies/terms-of-use/"
+  - title: "AI Companions Decoded: Common Sense Media Recommends AI Companion Safety Standards"
+    publisher: "Common Sense Media"
+    url: "https://about.commonsensemedia.org/press-room/press-releases/ai-companions-decoded-common-sense-media-recommends-ai-companion-safety-standards"
 ---
 
 "Mẹ ơi, con hỏi AI rồi, nó bảo thế này." Nếu câu này đã xuất hiện trong nhà bạn, bạn không đơn độc. Trẻ em gặp AI ở khắp nơi: trong ứng dụng học tập, trong điện thoại của bạn bè, trong bài tập ở trường.
