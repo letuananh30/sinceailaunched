@@ -1,10 +1,9 @@
 <script lang="ts">
-    import LanguageSwitch from "./LanguageSwitch.svelte";
     import Logo from "./Logo.svelte";
     import { type Locale, localize, t } from "#lib/i18n.js";
-    import type { Alternates, NavNode } from "#lib/types.js";
+    import type { NavNode } from "#lib/types.js";
 
-    let { lang, nav, alternates }: { lang: Locale; nav: NavNode[]; alternates: Alternates } = $props();
+    let { lang, nav }: { lang: Locale; nav: NavNode[] } = $props();
 </script>
 
 <header class="border-base-300 bg-base-100/95 sticky top-0 z-40 border-b backdrop-blur">
@@ -66,26 +65,14 @@
             </ul>
         </nav>
 
-        <div class="ms-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
-            <a
-                href={localize(lang, "/search/")}
-                class="btn btn-ghost btn-square"
-                aria-label={t(lang, "search")}
-                title={t(lang, "search")}>
-                <span class="iconify lucide--search size-4.5"></span>
-            </a>
-            <!-- What does not fit on a phone moves to the drawer (MobileNav) -->
-            <div class="max-[359px]:hidden"><LanguageSwitch {lang} {alternates} /></div>
-            <button
-                type="button"
-                data-theme-toggle
-                class="btn btn-ghost btn-square max-sm:hidden"
-                aria-label={t(lang, "toggleTheme")}
-                title={t(lang, "toggleTheme")}>
-                <!-- The icon is the theme a click switches to -->
-                <span class="inline-flex dark:hidden"><span class="iconify lucide--moon size-4.5"></span></span>
-                <span class="hidden dark:inline-flex"><span class="iconify lucide--sun size-4.5"></span></span>
-            </button>
-        </div>
+        <!-- Only the reader's tool stays here; language and light/dark are set-once preferences and live in the
+             footer (Footer.svelte), and the language hint banner offers the translation when the browser wants it -->
+        <a
+            href={localize(lang, "/search/")}
+            class="btn btn-ghost btn-square ms-auto shrink-0"
+            aria-label={t(lang, "search")}
+            title={t(lang, "search")}>
+            <span class="iconify lucide--search size-4.5"></span>
+        </a>
     </div>
 </header>
