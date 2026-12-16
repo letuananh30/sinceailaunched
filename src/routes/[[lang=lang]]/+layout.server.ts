@@ -1,8 +1,8 @@
 import type { LayoutServerLoad } from "./$types";
 
-import { defaultLocale, type Locale } from "$lib/i18n";
-import { categoryUrl, getCategoryTree } from "$lib/server/content";
-import type { CategoryNode, NavNode } from "$lib/types";
+import { defaultLocale, type Locale } from "#lib/i18n.js";
+import { categoryUrl, getCategoryTree } from "#lib/server/content.js";
+import type { CategoryNode, NavNode } from "#lib/types.js";
 
 const toNav = (node: CategoryNode, lang: Locale): NavNode => ({
     id: node.id,

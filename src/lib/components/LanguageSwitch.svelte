@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { type Locale, localeBadge, localeName, locales, t } from "$lib/i18n";
-    import type { Alternates } from "$lib/types";
+    import { type Locale, localeBadge, localeName, locales, t } from "#lib/i18n.js";
+    import type { Alternates } from "#lib/types.js";
 
     let { lang, alternates }: { lang: Locale; alternates: Alternates } = $props();
 </script>

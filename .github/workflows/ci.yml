@@ -27,5 +27,4 @@ jobs:
             - name: Build (also validates every article)
               run: npm run build
             - name: Dependency audit
-              # High findings in SvelteKit 2 are server-only and unreachable on a static site; see SECURITY.md.
-              run: npm audit --audit-level=critical
+              run: npm audit --audit-level=high

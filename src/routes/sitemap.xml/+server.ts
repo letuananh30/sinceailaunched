@@ -1,8 +1,8 @@
 import type { RequestHandler } from "./$types";
 
-import { defaultLocale, type Locale, localize, locales, siteUrl } from "$lib/i18n";
-import { categoryUrl, getAllCategories, getAllPosts, getAllTags, postAlternates, tagUrl } from "$lib/server/content";
-import type { Alternates } from "$lib/types";
+import { defaultLocale, type Locale, localize, locales, siteUrl } from "#lib/i18n.js";
+import { categoryUrl, getAllCategories, getAllPosts, getAllTags, postAlternates, tagUrl } from "#lib/server/content.js";
+import type { Alternates } from "#lib/types.js";
 
 export const prerender = true;
 

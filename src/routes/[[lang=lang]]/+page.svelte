@@ -1,11 +1,11 @@
 <script lang="ts">
     import { onMount } from "svelte";
 
-    import FilterablePostList from "$lib/components/FilterablePostList.svelte";
-    import Newsletter from "$lib/components/Newsletter.svelte";
-    import PostCard from "$lib/components/PostCard.svelte";
-    import Seo from "$lib/components/Seo.svelte";
-    import { t } from "$lib/i18n";
+    import FilterablePostList from "#lib/components/FilterablePostList.svelte";
+    import Newsletter from "#lib/components/Newsletter.svelte";
+    import PostCard from "#lib/components/PostCard.svelte";
+    import Seo from "#lib/components/Seo.svelte";
+    import { t } from "#lib/i18n.js";
 
     let { data } = $props();
     let lang = $derived(data.lang);

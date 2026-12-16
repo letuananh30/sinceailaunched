@@ -1,19 +1,20 @@
 <script lang="ts">
     import { afterNavigate } from "$app/navigation";
     import { page } from "$app/state";
-    import Footer from "$lib/components/Footer.svelte";
-    import MobileNav from "$lib/components/MobileNav.svelte";
-    import Topbar from "$lib/components/Topbar.svelte";
-    import { adsEnabled, config } from "$lib/config";
-    import { localeName, t } from "$lib/i18n";
-    import type { Alternates } from "$lib/types";
+    import Footer from "#lib/components/Footer.svelte";
+    import MobileNav from "#lib/components/MobileNav.svelte";
+    import Topbar from "#lib/components/Topbar.svelte";
+    import { adsEnabled, config } from "#lib/config.js";
+    import { localeName, t } from "#lib/i18n.js";
+    import type { Alternates } from "#lib/types.js";
 
     let { data, children } = $props();
 
     let alternates = $derived((page.data.alternates ?? {}) as Alternates);
 
-    afterNavigate(({ type }) => {
-        if (type !== "enter") (window as Window & { salLangHint?: () => void }).salLangHint?.();
+    afterNavigate(({ type, shallow }) => {
+        // Shallow URL updates (filters, search query) keep the same page and its translations
+        if (type !== "enter" && !shallow) (window as Window & { salLangHint?: () => void }).salLangHint?.();
     });
 </script>
 

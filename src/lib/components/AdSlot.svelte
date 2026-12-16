@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { adsEnabled, config } from "$lib/config";
-    import { type Locale, t } from "$lib/i18n";
+    import { adsEnabled, config } from "#lib/config.js";
+    import { type Locale, t } from "#lib/i18n.js";
 
     type Props = { lang: Locale; placement: keyof typeof config.adsense.slots; height?: number };
     let { lang, placement, height = 250 }: Props = $props();

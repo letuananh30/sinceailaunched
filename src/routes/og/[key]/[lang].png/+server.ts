@@ -6,8 +6,8 @@ import satori from "satori";
 
 import type { EntryGenerator, RequestHandler } from "./$types";
 
-import { isLocale, locales, t } from "$lib/i18n";
-import { categoryTrail, getAllPosts } from "$lib/server/content";
+import { isLocale, locales, t } from "#lib/i18n.js";
+import { categoryTrail, getAllPosts } from "#lib/server/content.js";
 
 export const prerender = true;
 

@@ -1,7 +1,7 @@
 import type { PageServerLoad } from "./$types";
 
-import { defaultLocale, type Locale, localize, locales } from "$lib/i18n";
-import { categoryUrl, getAllPosts, getCategoryTree, toListItem } from "$lib/server/content";
+import { defaultLocale, type Locale, localize, locales } from "#lib/i18n.js";
+import { categoryUrl, getAllPosts, getCategoryTree, toListItem } from "#lib/server/content.js";
 
 const LAUNCH_DATE = Date.UTC(2022, 10, 30);
 

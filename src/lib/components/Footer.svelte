@@ -1,6 +1,6 @@
 <script lang="ts">
     import Logo from "./Logo.svelte";
-    import { type Locale, localize, t } from "$lib/i18n";
+    import { type Locale, localize, t } from "#lib/i18n.js";
 
     let { lang }: { lang: Locale } = $props();
 

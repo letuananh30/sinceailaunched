@@ -2,9 +2,9 @@
     import { onMount } from "svelte";
 
     import PostCard from "./PostCard.svelte";
-    import { replaceState } from "$app/navigation";
-    import { type Locale, t } from "$lib/i18n";
-    import type { FilterOption, ListItem } from "$lib/types";
+    import { goto } from "$app/navigation";
+    import { type Locale, t } from "#lib/i18n.js";
+    import type { FilterOption, ListItem } from "#lib/types.js";
 
     type Props = { items: ListItem[]; options: FilterOption[]; lang: Locale; pageSize?: number };
     let { items, options, lang, pageSize = 6 }: Props = $props();
@@ -28,7 +28,8 @@
         const url = new URL(window.location.href);
         if (id) url.searchParams.set(PARAM, id);
         else url.searchParams.delete(PARAM);
-        replaceState(url, {});
+        // Shallow: updates the address bar for sharing without reloading data or moving focus/scroll
+        goto(url, { shallow: true, replace: true, reset: false, state: {} });
     };
 </script>
 

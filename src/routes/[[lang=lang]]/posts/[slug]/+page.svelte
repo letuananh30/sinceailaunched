@@ -1,10 +1,10 @@
 <script lang="ts">
-    import AdSlot from "$lib/components/AdSlot.svelte";
-    import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
-    import Newsletter from "$lib/components/Newsletter.svelte";
-    import PostCard from "$lib/components/PostCard.svelte";
-    import Seo from "$lib/components/Seo.svelte";
-    import { t } from "$lib/i18n";
+    import AdSlot from "#lib/components/AdSlot.svelte";
+    import Breadcrumbs from "#lib/components/Breadcrumbs.svelte";
+    import Newsletter from "#lib/components/Newsletter.svelte";
+    import PostCard from "#lib/components/PostCard.svelte";
+    import Seo from "#lib/components/Seo.svelte";
+    import { t } from "#lib/i18n.js";
 
     let { data } = $props();
     let lang = $derived(data.lang);

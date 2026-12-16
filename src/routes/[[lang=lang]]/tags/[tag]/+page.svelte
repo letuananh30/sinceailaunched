@@ -1,8 +1,8 @@
 <script lang="ts">
-    import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
-    import PostCard from "$lib/components/PostCard.svelte";
-    import Seo from "$lib/components/Seo.svelte";
-    import { t } from "$lib/i18n";
+    import Breadcrumbs from "#lib/components/Breadcrumbs.svelte";
+    import PostCard from "#lib/components/PostCard.svelte";
+    import Seo from "#lib/components/Seo.svelte";
+    import { t } from "#lib/i18n.js";
 
     let { data } = $props();
     let lang = $derived(data.lang);

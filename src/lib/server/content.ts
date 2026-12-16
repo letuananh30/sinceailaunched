@@ -4,9 +4,9 @@ import { z } from "zod";
 
 import categoriesSource from "../../content/categories.yml?raw";
 import tagsSource from "../../content/tags.yml?raw";
-import { type Locale, locales, localize } from "$lib/i18n";
-import { cleanHtml, findViolations } from "$lib/server/sanitize";
-import type { CategoryNode, ListItem, PostTranslation, TocEntry } from "$lib/types";
+import { type Locale, locales, localize } from "#lib/i18n.js";
+import { cleanHtml, findViolations } from "#lib/server/sanitize.js";
+import type { CategoryNode, ListItem, PostTranslation, TocEntry } from "#lib/types.js";
 
 /* ---------- Schemas: a broken content file fails the build with a readable message ---------- */
 
