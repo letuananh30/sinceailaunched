@@ -1,56 +1,28 @@
 # Category tree, at most 3 levels. Menu, breadcrumbs and category pages are built from this file.
-# id: stable key used in posts (meta.yml -> category). slug: URL segment, never translated.
+# id: stable key used in posts (category). slug: URL segment, never translated.
+# Grouped by what the reader wants to do with AI, not by sector; tool names are tags, not categories.
 # Editable in the CMS (Danh mục và thẻ); it rewrites this file but keeps this comment block.
 
 - id: work
   slug: work
-  label: { vi: Công việc, en: Work }
+  label: { vi: Làm việc với AI, en: Working with AI }
   children:
-    - id: jobs
-      slug: jobs
-      label: { vi: Việc làm, en: Jobs }
-      children:
-        - { id: hiring, slug: hiring, label: { vi: Tuyển dụng, en: Hiring } }
-        - { id: layoffs, slug: layoffs, label: { vi: Cắt giảm, en: Layoffs } }
-        - { id: freelance, slug: freelance, label: { vi: Freelance, en: Freelance } }
-    - id: skills
-      slug: skills
-      label: { vi: Kỹ năng, en: Skills }
-      children:
-        - { id: coding, slug: coding, label: { vi: Lập trình, en: Coding } }
-        - { id: writing, slug: writing, label: { vi: Viết, en: Writing } }
-    - { id: productivity, slug: productivity, label: { vi: Năng suất, en: Productivity } }
-- id: education
-  slug: education
-  label: { vi: Giáo dục, en: Education }
+    - { id: writing, slug: writing, label: { vi: Viết & soạn thảo, en: Writing } }
+    - { id: automation, slug: automation, label: { vi: Tự động hóa, en: Automation } }
+    - { id: research, slug: research, label: { vi: Tra cứu & tổng hợp, en: Research & summaries } }
+- id: coding
+  slug: coding
+  label: { vi: Lập trình với AI, en: Coding with AI }
   children:
-    - { id: schools, slug: schools, label: { vi: Trường học, en: Schools } }
-    - { id: self-learning, slug: self-learning, label: { vi: Tự học, en: Self-learning } }
-- id: media
-  slug: media
-  label: { vi: Truyền thông, en: Media }
+    - { id: assistants, slug: assistants, label: { vi: Trợ lý lập trình, en: Coding assistants } }
+    - { id: building, slug: building, label: { vi: Làm sản phẩm với AI, en: Building with AI } }
+    - { id: review-testing, slug: review-testing, label: { vi: Review & kiểm thử, en: Review & testing } }
+- id: safety
+  slug: safety
+  label: { vi: Dùng AI an toàn, en: Using AI safely }
   children:
-    - { id: news, slug: news, label: { vi: Báo chí, en: News } }
-    - id: creativity
-      slug: creativity
-      label: { vi: Sáng tạo, en: Creativity }
-      children:
-        - { id: art, slug: art, label: { vi: Hội họa, en: Art } }
-        - { id: music, slug: music, label: { vi: Âm nhạc, en: Music } }
-- id: business
-  slug: business
-  label: { vi: Kinh doanh, en: Business }
-  children:
-    - { id: startups, slug: startups, label: { vi: Startup, en: Startups } }
-    - { id: big-tech, slug: big-tech, label: { vi: Big Tech, en: Big Tech } }
-- id: society
-  slug: society
-  label: { vi: Xã hội, en: Society }
-  children:
-    - id: law
-      slug: law
-      label: { vi: Pháp luật, en: Law }
-      children:
-        - { id: copyright, slug: copyright, label: { vi: Bản quyền, en: Copyright } }
-        - { id: regulation, slug: regulation, label: { vi: Quy định, en: Regulation } }
-    - { id: ethics, slug: ethics, label: { vi: Đạo đức, en: Ethics } }
+    - { id: privacy, slug: privacy, label: { vi: Bảo mật & dữ liệu, en: Privacy & security } }
+    - { id: scams, slug: scams, label: { vi: Lừa đảo & deepfake, en: Scams & deepfakes } }
+- id: impact
+  slug: impact
+  label: { vi: AI thay đổi gì, en: What AI changes }

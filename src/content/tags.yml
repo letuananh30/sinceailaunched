@@ -1,18 +1,15 @@
 # Flat tags that cut across categories. A post may only use tags listed here,
 # so the same idea never appears under two spellings. Tag ids must not reuse a category id.
+# Tools readers search by name, and ideas that span several categories.
 # Editable in the CMS (Danh mục và thẻ); it rewrites this file but keeps this comment block.
 
 - { id: chatgpt, label: { vi: ChatGPT, en: ChatGPT } }
-- { id: agents, label: { vi: AI agent, en: AI agents } }
-- { id: automation, label: { vi: Tự động hóa, en: Automation } }
-- { id: entry-level, label: { vi: Người mới đi làm, en: Entry-level } }
-- { id: homework, label: { vi: Bài tập về nhà, en: Homework } }
-- { id: image-generation, label: { vi: Tạo ảnh, en: Image generation } }
+- { id: claude, label: { vi: Claude, en: Claude } }
+- { id: gemini, label: { vi: Gemini, en: Gemini } }
+- { id: copilot, label: { vi: Copilot, en: Copilot } }
+- { id: cursor, label: { vi: Cursor, en: Cursor } }
+- { id: claude-code, label: { vi: Claude Code, en: Claude Code } }
+- { id: ai-agents, label: { vi: AI agent, en: AI agents } }
+- { id: prompts, label: { vi: Câu lệnh (prompt), en: Prompts } }
+- { id: cost, label: { vi: Chi phí, en: Cost } }
 - { id: open-source, label: { vi: Mã nguồn mở, en: Open source } }
-- { id: eu-ai-act, label: { vi: EU AI Act, en: EU AI Act } }
-- { id: search, label: { vi: Tìm kiếm, en: Search } }
-- { id: deepfake, label: { vi: Deepfake, en: Deepfakes } }
-- { id: translation, label: { vi: Dịch thuật, en: Translation } }
-- { id: customer-service, label: { vi: Chăm sóc khách hàng, en: Customer service } }
-- { id: kids, label: { vi: Trẻ em, en: Kids } }
-- { id: solo-founder, label: { vi: Một mình khởi nghiệp, en: Solo founders } }

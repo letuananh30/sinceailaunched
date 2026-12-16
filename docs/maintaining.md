@@ -48,8 +48,8 @@ slug: ascii-words-with-dashes   # the URL, never change it after publishing
 summary: "40-200 characters. Shown under the title, on cards and as the meta description."
 takeaways:                  # optional, at most 3: what it means for the reader, shown at the top
   - "..."
-category: hiring            # an id from src/content/categories.yml
-tags: [entry-level]         # ids from src/content/tags.yml
+category: writing           # an id from src/content/categories.yml
+tags: [chatgpt]             # ids from src/content/tags.yml
 date: 2026-12-10
 updated: 2026-12-20         # optional
 featured: true              # shown under "Chọn lọc" / "Editor's picks"

@@ -11,8 +11,8 @@
     // Only what the site actually does; both languages side by side so neither drifts from the other
     const copy = {
         intro: {
-            vi: "Since AI Launched là trang phân tích độc lập về cách AI đang thay đổi đời sống hằng ngày: công việc, trường học, truyền thông, kinh doanh và niềm tin. Bài viết bằng tiếng Việt, nhiều bài có bản tiếng Anh.",
-            en: "Since AI Launched is an independent publication about how AI is changing everyday life: work, school, media, business and trust. It is written in Vietnamese, with English versions of many articles.",
+            vi: "Since AI Launched là trang phân tích độc lập về cách dùng AI cho đúng: làm việc với AI, lập trình với AI, dùng AI an toàn, và những gì AI đang thay đổi. Bài viết bằng tiếng Việt, nhiều bài có bản tiếng Anh.",
+            en: "Since AI Launched is an independent publication about using AI well: working with AI, coding with AI, using AI safely, and what AI is changing. It is written in Vietnamese, with English versions of many articles.",
         },
         howTitle: { vi: "Cách chúng tôi viết", en: "How we write" },
         how: {
