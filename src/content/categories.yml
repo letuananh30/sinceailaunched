@@ -1,27 +1,7 @@
 # Category tree, at most 3 levels. Menu, breadcrumbs and category pages are built from this file.
 # id: stable key used in posts (category). slug: URL segment, never translated.
-# Grouped by what the reader wants to do with AI, not by sector; tool names are tags, not categories.
+# Tool names and topics are tags, not categories.
 
-- id: work
-  slug: work
-  label: { vi: Làm việc với AI, en: Working with AI }
-  children:
-    - { id: writing, slug: writing, label: { vi: Viết & soạn thảo, en: Writing } }
-    - { id: automation, slug: automation, label: { vi: Tự động hóa, en: Automation } }
-    - { id: research, slug: research, label: { vi: Tra cứu & tổng hợp, en: Research & summaries } }
-- id: coding
-  slug: coding
-  label: { vi: Lập trình với AI, en: Coding with AI }
-  children:
-    - { id: assistants, slug: assistants, label: { vi: Trợ lý lập trình, en: Coding assistants } }
-    - { id: building, slug: building, label: { vi: Làm sản phẩm với AI, en: Building with AI } }
-    - { id: review-testing, slug: review-testing, label: { vi: Review & kiểm thử, en: Review & testing } }
-- id: safety
-  slug: safety
-  label: { vi: Dùng AI an toàn, en: Using AI safely }
-  children:
-    - { id: privacy, slug: privacy, label: { vi: Bảo mật & dữ liệu, en: Privacy & security } }
-    - { id: scams, slug: scams, label: { vi: Lừa đảo & deepfake, en: Scams & deepfakes } }
-- id: impact
-  slug: impact
-  label: { vi: AI thay đổi gì, en: What AI changes }
+- id: news
+  slug: news
+  label: { vi: Tin tức, en: News feed }
