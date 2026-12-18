@@ -4,7 +4,7 @@ title: ""
 slug: ""
 summary: ""
 takeaways: []
-category: writing
+category: news
 tags: []
 date: {{date:YYYY-MM-DD}}
 draft: true
