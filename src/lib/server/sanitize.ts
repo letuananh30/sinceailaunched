@@ -3,7 +3,7 @@ import sanitizeHtml from "sanitize-html";
 
 /**
  * Post bodies are Markdown, and Markdown lets raw HTML through. Anyone who can commit content
- * (by hand or through the CMS) could otherwise ship <script>, event handlers or javascript: links
+ * (in any editor) could otherwise ship <script>, event handlers or javascript: links
  * to every reader. Two layers:
  *  1. findViolations: the build fails and names what is not allowed, so the author fixes the source.
  *  2. cleanHtml: whatever reaches the page is filtered through the same allowlist anyway.
@@ -66,7 +66,7 @@ export const linkProblem = (value: string): string | null => {
 
 /** Images are uploaded to the site: an outside image lets its host see every reader (a tracking pixel). */
 const imageProblem = (src: string) =>
-    /^\/(?!\/)/.test(src.trim()) ? null : "image from outside the site; upload it through the CMS instead";
+    /^\/(?!\/)/.test(src.trim()) ? null : "image from outside the site; put it in static/images/uploads instead";
 
 /** Relative paths, in-page anchors and the allowed schemes only; never javascript:, data:, vbscript: */
 const isSafeUrl = (value: string, schemes: string[]) => {

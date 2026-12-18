@@ -2,7 +2,6 @@
 # so the same idea never appears under two spellings. Tag ids must not reuse a category id.
 # Tools as readers search them (one product per tag: GitHub Copilot and Microsoft Copilot differ),
 # then ideas that span several categories. Anything a category already covers is not a tag.
-# Editable in the CMS (Danh mục và thẻ); it rewrites this file but keeps this comment block.
 
 - { id: chatgpt, label: { vi: ChatGPT, en: ChatGPT } }
 - { id: claude, label: { vi: Claude, en: Claude } }

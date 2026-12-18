@@ -1,7 +1,7 @@
 // Run with: npm test (also runs in the deploy workflow, so a bad upload stops the deploy)
 //
-// The CMS writes uploads to static/images/uploads, served from the same origin as /admin/. An SVG or HTML
-// file there could run script that reads the CMS token and API keys kept in the browser, so only raster
+// static/images/uploads is served from the site's own origin. An SVG or HTML file there could run script
+// as the site (read what the site keeps in the browser, or pose as its pages), so only raster
 // images are allowed, and each file's bytes must match its extension (an SVG renamed .png is caught).
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";

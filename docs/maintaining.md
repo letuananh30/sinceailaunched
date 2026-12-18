@@ -14,31 +14,28 @@ npm run preview   # previews the build
 
 ## Writing a post
 
-### With the CMS (Sveltia CMS)
+Posts are Markdown files: write them in any editor, run `npm run dev` to see them on the site as you save,
+then commit and push. There is no admin page.
 
-Open `/admin/` on the site, or `http://localhost:5173/admin/index.html` while `npm run dev` runs.
+### With Obsidian
 
-- **Work with Local Repository** (Chrome or Edge only): edits the files in this folder directly, no sign-in.
-  Needs `npm run dev` running and this folder to be a Git repository; pick the project root when asked.
-  Commit and push the changes yourself afterwards.
-- **Sign In Using Access Token**: commits straight to GitHub. Create a fine-grained token with
-  *Contents: read and write* on this repository and paste it there; it stays in that browser only.
-- **Sign In with GitHub** is hidden: it needs an OAuth helper, and without one Sveltia CMS sends the sign-in
-  to Netlify's, which does not know a site hosted on GitHub Pages. To turn it on, deploy
-  [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) on Cloudflare Workers (its README
-  lists the GitHub App and the `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `ALLOWED_DOMAINS` variables),
-  then put the worker URL in `AUTH_URL` in `scripts/cms-config.mjs` (or `CMS_AUTH_URL`).
+Open `src/content/posts` as a vault (**Open folder as vault**), not the project root: the root holds
+`node_modules`. Vault settings (`.obsidian/`) stay out of Git. Then, once:
 
-The CMS commits to `letuananh30/sinceailaunched` (override with `CMS_REPO=owner/name`, or edit `REPO` in `scripts/cms-config.mjs`).
-The CMS form (`static/admin/config.yml`) is generated before every `dev` and `build`, with the category and
-tag choices taken from `src/content/*.yml`; run `npm run cms` to regenerate it by hand.
+- **Settings → Core plugins**: turn on **Templates**; **Settings → Templates**: folder `_templates`,
+  date format `YYYY-MM-DD`.
+- **Settings → Files and links**: turn off **Use [[Wikilinks]]**, so links are plain Markdown.
 
-Every post opens with a Vietnamese and an English tab. Leave the title empty in a language that is not
-written yet: the post then shows in that language's lists, marked with the language it is written in.
+For a post: create a folder named after the post's `key`, a note in it named `index.vi` (or `index.en`),
+then **Insert template** → `bai-viet`. The build reads only `posts/*/index.*.md`, so `_templates/` never
+becomes a post. Do not drag images into Obsidian: it stores them next to the note, where the site does not
+serve them. Put them in `static/images/uploads/` and link them as `/images/uploads/<name>`.
 
-### By hand
+### File format
 
-Each post is one folder in `src/content/posts/<key>/` with `index.vi.md` and/or `index.en.md`:
+Each post is one folder in `src/content/posts/<key>/` with `index.vi.md` and/or `index.en.md`.
+Leave the title empty in a language that is not written yet: the post then shows in that language's lists,
+marked with the language it is written in.
 
 ```markdown
 ---
@@ -73,7 +70,7 @@ In the body:
   labelled box with a Copy button, never as a quote. Use `>` only for real quotations.
 
 `key`, `category`, `tags`, `date`, `updated`, `featured`, `featuredOrder`, `draft`, `author` and `sources` are shared: they must be
-identical in both files (the CMS keeps them in sync). Images go in `static/images/uploads/`.
+identical in both files. Images go in `static/images/uploads/`.
 
 What the build refuses, so readers are never tracked or misled:
 
@@ -89,10 +86,7 @@ differs between languages, a slug is reused, a summary is outside 40-200 charact
 - `src/content/categories.yml`: the menu tree, at most 3 levels. Slugs stay in English in every language.
 - `src/content/tags.yml`: flat tags; a tag id must not reuse a category id.
 
-Both can be edited in the CMS under **Danh mục và thẻ**, or by hand. The CMS rewrites the whole file on save
-(block style, its own quoting); only the comment block at the top survives, so keep notes there.
-The category and tag choices in the post form are generated at build time: after a change, wait for the
-deploy and reload the CMS. Renaming or deleting an id that a post still uses makes the build fail
+Edit both by hand. Renaming or deleting an id that a post still uses makes the build fail
 (the deploy stops and the site stays as it was); move those posts first.
 
 ## Services (src/lib/config.ts)
