@@ -1,7 +1,6 @@
 # Category tree, at most 3 levels. Menu, breadcrumbs and category pages are built from this file.
 # id: stable key used in posts (category). slug: URL segment, never translated.
 # Grouped by what the reader wants to do with AI, not by sector; tool names are tags, not categories.
-# Editable in the CMS (Danh mục và thẻ); it rewrites this file but keeps this comment block.
 
 - id: work
   slug: work

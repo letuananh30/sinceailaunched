@@ -10,10 +10,7 @@
     },
     "homepage": "https://sinceailaunched.com/",
     "scripts": {
-        "cms": "node scripts/cms-config.mjs",
-        "predev": "node scripts/cms-config.mjs",
         "dev": "vite dev",
-        "prebuild": "node scripts/cms-config.mjs",
         "build": "vite build && pagefind --site build",
         "preview": "vite preview",
         "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",

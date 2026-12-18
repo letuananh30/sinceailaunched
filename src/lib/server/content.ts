@@ -24,7 +24,7 @@ const categorySchema: z.ZodType<RawCategory> = z.lazy(() =>
 );
 const tagSchema = z.object({ id: slugSchema, label: labelSchema });
 
-/** The CMS writes empty optional fields as "" or null; treat both as absent. */
+/** Editors write empty optional fields as "" or null; treat both as absent. */
 const optional = <T extends z.ZodType>(schema: T) =>
     z.preprocess((v) => (v === "" || v === null ? undefined : v), schema.optional());
 
@@ -57,7 +57,7 @@ const sharedSchema = z.object({
 });
 const SHARED_FIELDS = Object.keys(sharedSchema.shape) as (keyof z.infer<typeof sharedSchema>)[];
 
-/** A language file with an empty title is an untranslated placeholder (the CMS always writes Vietnamese). */
+/** A language file with an empty title is an untranslated placeholder. */
 const translationSchema = z.object({
     title: z.string().min(5),
     slug: slugSchema,
@@ -204,7 +204,7 @@ export type Post = {
     translations: Partial<Record<Locale, PostTranslation>>;
 };
 
-/** Each post is a folder holding index.vi.md and/or index.en.md (the layout Sveltia CMS writes). */
+/** Each post is a folder holding index.vi.md and/or index.en.md. */
 const postFiles = import.meta.glob("/src/content/posts/*/index.*.md", { query: "?raw", import: "default", eager: true });
 
 export const postUrl = (lang: Locale, slug: string) => localize(lang, `/posts/${slug}/`);

@@ -3,11 +3,10 @@
 # at the network edge (Cloudflare WAF / rate limiting), not here.
 
 # Search engines (Google, Bing, DuckDuckGo, Yandex, Coc Coc, …) and AI search/answer engines
-# may index every public page. The CMS, search results and filtered list views are left out:
+# may index every public page. Search results and filtered list views are left out:
 # they duplicate real pages and waste crawl budget.
 User-agent: *
 Allow: /
-Disallow: /admin/
 Disallow: /search/
 Disallow: /en/search/
 Disallow: /*?*
