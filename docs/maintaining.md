@@ -24,12 +24,14 @@ Open `src/content/posts` as a vault (**Open folder as vault**), not the project 
 
 - **Settings → Core plugins**: turn on **Templates**; **Settings → Templates**: folder `_templates`,
   date format `YYYY-MM-DD`.
-- **Settings → Files and links**: turn off **Use [[Wikilinks]]**, so links are plain Markdown.
+- **Settings → Files and links**: turn off **Use [[Wikilinks]]**, so links are plain Markdown; set
+  **Default location for new attachments** to **Same folder as current file** and **New link format** to
+  **Relative path to file**.
 
 For a post: create a folder named after the post's `key`, a note in it named `index.vi` (or `index.en`),
 then **Insert template** → `bai-viet`. The build reads only `posts/*/index.*.md`, so `_templates/` never
-becomes a post. Do not drag images into Obsidian: it stores them next to the note, where the site does not
-serve them. Put them in `static/images/uploads/` and link them as `/images/uploads/<name>`.
+becomes a post. Drag or paste an image into the note: Obsidian saves it in the post's folder and links it
+as `![](name.png)`. Fill in the text between `[ ]`: it is what screen readers and search engines read.
 
 ### File format
 
@@ -70,11 +72,19 @@ In the body:
   labelled box with a Copy button, never as a quote. Use `>` only for real quotations.
 
 `key`, `category`, `tags`, `date`, `updated`, `featured`, `featuredOrder`, `draft`, `author` and `sources` are shared: they must be
-identical in both files. Images go in `static/images/uploads/`.
+identical in both files.
+
+Images: put the file in the post's own folder and link it by name, `![What it shows](chart.png)`; both
+languages can use it. The build copies it into the site with a hashed name. Files in `static/images/uploads/`
+still work as `/images/uploads/<name>`.
 
 What the build refuses, so readers are never tracked or misled:
 
-- Images from other sites: upload them (png, jpg, webp, gif or avif; no SVG) instead of linking them.
+- Images from other sites: save them next to the post (png, jpg, webp, gif or avif; no SVG) instead of
+  linking them. An image link to a file that is missing, in another folder, or in another format also fails,
+  and so does Obsidian's `![[image.png]]` syntax.
+- Any file next to a post other than its Markdown and those image formats (checked by `npm test`, from the
+  file's bytes, so an SVG renamed `.png` is caught).
 - Links that are `http://`, start with `//`, go through a shortener (bit.ly, tinyurl…), point at an IP address
   or use a punycode (`xn--`) domain. Link the real `https://` page, in the body and in `sources`.
 

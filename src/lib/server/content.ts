@@ -148,11 +148,48 @@ const citations = (sourceCount: number, file: string) => ({
     renderer: (token: Tokens.Generic) => `<sup><a href="#source-${token.n}">[${token.n}]</a></sup>`,
 });
 
-const renderMarkdown = (source: string, file: string, lang: Locale, sourceCount: number) => {
+/** Images saved next to a post (Obsidian: "Same folder as current file"); Vite copies each into the build. */
+const POST_IMAGE_EXTENSIONS = ["png", "jpg", "jpeg", "gif", "webp", "avif"];
+const postImages: Record<string, string> = import.meta.glob(
+    "/src/content/posts/*/*.{png,jpg,jpeg,gif,webp,avif,PNG,JPG,JPEG,GIF,WEBP,AVIF}",
+    { query: "?url", import: "default", eager: true },
+);
+
+/** A relative image path ("chart.png", "./chart.png") names a file in the post's own folder. */
+const resolvePostImage = (href: string, key: string, file: string): string => {
+    if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(href)) return href;
+    let name: string;
+    try {
+        name = decodeURIComponent(href).replace(/^\.\//, "");
+    } catch {
+        return fail(file, `image path '${href}' is not valid`);
+    }
+    if (/[\\/]/.test(name)) return fail(file, `image '${name}' must sit in the post's own folder, posts/${key}/`);
+    const ext = name.split(".").pop()!.toLowerCase();
+    if (!POST_IMAGE_EXTENSIONS.includes(ext)) {
+        return fail(file, `image '${name}': only ${POST_IMAGE_EXTENSIONS.join(", ")} images can be used`);
+    }
+    return postImages[`/src/content/posts/${key}/${name}`] ?? fail(file, `image '${name}' not found in posts/${key}/`);
+};
+
+/** Obsidian's own embed syntax; the site only understands Markdown images. Code is left out of the check. */
+const hasWikiEmbed = (source: string) =>
+    /!\[\[[^\]\n]+\]\]/.test(source.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, ""));
+
+const renderMarkdown = (source: string, file: string, key: string, lang: Locale, sourceCount: number) => {
+    if (hasWikiEmbed(source)) {
+        fail(
+            file,
+            "![[...]] is Obsidian's own image syntax: turn off Settings → Files and links → Use [[Wikilinks]], then insert the image again",
+        );
+    }
     const toc: TocEntry[] = [];
     let paragraphs = 0;
     const marked = new Marked({
         extensions: [citations(sourceCount, file)],
+        walkTokens(token) {
+            if (token.type === "image") token.href = resolvePostImage(token.href, key, file);
+        },
         renderer: {
             // A ```prompt block is text to paste into a chatbot: boxed and labelled, never styled as a quote.
             // /js/article.js adds the Copy button.
@@ -262,7 +299,7 @@ for (const [key, files] of filesByKey) {
             url: postUrl(lang, tr.slug),
             readingMinutes: readingMinutes(body),
             takeaways: tr.takeaways,
-            ...renderMarkdown(body, file, lang, own.sources.length),
+            ...renderMarkdown(body, file, key, lang, own.sources.length),
         };
     }
 

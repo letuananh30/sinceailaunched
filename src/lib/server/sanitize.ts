@@ -66,7 +66,7 @@ export const linkProblem = (value: string): string | null => {
 
 /** Images are uploaded to the site: an outside image lets its host see every reader (a tracking pixel). */
 const imageProblem = (src: string) =>
-    /^\/(?!\/)/.test(src.trim()) ? null : "image from outside the site; put it in static/images/uploads instead";
+    /^\/(?!\/)/.test(src.trim()) ? null : "image from outside the site; save it next to the post instead";
 
 /** Relative paths, in-page anchors and the allowed schemes only; never javascript:, data:, vbscript: */
 const isSafeUrl = (value: string, schemes: string[]) => {
