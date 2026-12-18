@@ -1,14 +1,15 @@
 // Run with: npm test (also runs in the deploy workflow, so a bad upload stops the deploy)
 //
-// static/images/uploads is served from the site's own origin. An SVG or HTML file there could run script
-// as the site (read what the site keeps in the browser, or pose as its pages), so only raster
-// images are allowed, and each file's bytes must match its extension (an SVG renamed .png is caught).
+// static/images/uploads and the images saved next to posts are served from the site's own origin. An SVG or
+// HTML file there could run script as the site (read what the site keeps in the browser, or pose as its pages),
+// so only raster images are allowed, and each file's bytes must match its extension (an SVG renamed .png is caught).
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join } from "node:path";
 import { test } from "node:test";
 
 const UPLOADS = "static/images/uploads";
+const POSTS = "src/content/posts";
 
 const startsWith = (bytes: Uint8Array, signature: number[], offset = 0) =>
     signature.every((byte, i) => bytes[offset + i] === byte);
@@ -32,10 +33,13 @@ const filesIn = (dir: string): string[] => {
     } catch {
         return []; // no uploads yet
     }
-    return names.flatMap((name) => {
-        const path = join(dir, name);
-        return statSync(path).isDirectory() ? filesIn(path) : [path];
-    });
+    // Dot entries are local editor state (Obsidian's .obsidian/, .DS_Store) that Git ignores and the build never serves
+    return names
+        .filter((name) => !name.startsWith("."))
+        .flatMap((name) => {
+            const path = join(dir, name);
+            return statSync(path).isDirectory() ? filesIn(path) : [path];
+        });
 };
 
 /** Why a file may not sit in the uploads folder, or null. Exported for the unit tests below. */
@@ -49,8 +53,11 @@ export const uploadProblem = (path: string, bytes: Uint8Array): string | null =>
     return null;
 };
 
+/** Next to a post, besides its Markdown, only images may sit. */
+const postAssets = () => filesIn(POSTS).filter((path) => extname(path).toLowerCase() !== ".md");
+
 test("every uploaded file is a real raster image", () => {
-    const problems = filesIn(UPLOADS)
+    const problems = [...filesIn(UPLOADS), ...postAssets()]
         .map((path) => uploadProblem(path, new Uint8Array(readFileSync(path).subarray(0, 16))))
         .filter(Boolean);
     assert.deepEqual(problems, []);

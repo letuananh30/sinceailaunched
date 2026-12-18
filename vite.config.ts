@@ -58,4 +58,9 @@ export default defineConfig({
         tailwindcss(),
         pagefindDev(),
     ],
+    build: {
+        // A small image next to a post would be inlined as a data: URL, which the article checks refuse
+        // (src/lib/server/sanitize.ts); keep post images as files. Other assets keep Vite's default.
+        assetsInlineLimit: (filePath) => (/[\\/]src[\\/]content[\\/]posts[\\/]/.test(filePath) ? false : undefined),
+    },
 });
