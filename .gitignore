@@ -27,3 +27,6 @@ vite.config.ts.timestamp-*
 
 # Local editor/agent settings
 /.claude/
+
+# Obsidian vault settings (vault: src/content/posts)
+.obsidian/
