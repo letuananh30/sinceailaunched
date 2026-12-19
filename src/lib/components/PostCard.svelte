@@ -16,7 +16,7 @@
     );
 </script>
 
-<!-- Danto-style card: soft grey block, pill category, serif headline; yellow only as hover underline -->
+<!-- Danto-style card: soft block, pill category, serif headline; logo blue only on hover -->
 <article
     class="group bg-base-200 rounded-box flex h-full flex-col {size === 'sm'
         ? 'p-5'
@@ -24,7 +24,7 @@
           ? 'p-6 md:p-8'
           : 'p-6'}"
 >
-    <div class="text-base-content/60 mb-3 flex items-center gap-2 text-xs">
+    <div class="text-base-content/70 mb-3 flex items-center gap-2 text-xs">
         <a
             href={item.category.url}
             class="bg-base-100 hover:bg-primary hover:text-primary-content rounded-full px-3 py-1 font-medium transition-colors"

@@ -7,6 +7,7 @@
     import { type Locale, localeFromPath, locales, t, writtenIn } from "#lib/i18n.js";
     // Pagefind splits Vietnamese loosely; this keeps only results that really hold the query
     import { keepMatches } from "#lib/search-match.js";
+    import { languagesToMerge, pickResults } from "#lib/search-results.js";
 
     let { data } = $props();
     let lang = $derived(data.lang);
@@ -45,7 +46,8 @@
             await pagefind.init();
             // Posts without a translation are still findable, marked with their language like in lists.
             // Pagefind skips a merge whose path equals the primary one, so the same bundle is named by full URL.
-            for (const other of locales.filter((code) => code !== lang)) {
+            const entry = (await (await fetch("/pagefind/pagefind-entry.json")).json()) as { languages: Record<string, unknown> };
+            for (const other of languagesToMerge(Object.keys(entry.languages), lang, locales)) {
                 await pagefind.mergeIndex(`${window.location.origin}/pagefind/`, { language: other });
             }
         } catch {
@@ -83,9 +85,7 @@
             })
             // With no post on the site Pagefind finds no data-pagefind-body and indexes every page instead
             .filter((r) => POST_PATH.test(r.url));
-        // Same rule as the lists: the other language only shows when the post has no version in this one.
-        const ownKeys = new Set(matched.filter((r) => r.lang === lang).map((r) => r.meta.key));
-        results = matched.filter((r) => r.lang === lang || !ownKeys.has(r.meta.key)).slice(0, MAX_RESULTS);
+        results = pickResults(matched, lang, MAX_RESULTS);
         searched = true;
     };
 
@@ -116,7 +116,7 @@
                 aria-label={t(lang, "search")}
                 autofocus />
         </label>
-        <p class="text-base-content/60 mt-2 text-sm">{t(lang, "searchHint")}</p>
+        <p class="text-base-content/70 mt-2 text-sm">{t(lang, "searchHint")}</p>
 
         <div class="mt-4">
             <FilterChips options={data.categories} selected={category} {lang} onpick={pick} />
@@ -126,7 +126,7 @@
             {#if searched && results.length === 0}
                 <p class="text-base-content/70">{t(lang, "searchNoResults", { q: query })}</p>
             {:else if searched}
-                <p class="text-base-content/60 mb-3 text-sm">{t(lang, "postsCount", { n: results.length })}</p>
+                <p class="text-base-content/70 mb-3 text-sm">{t(lang, "postsCount", { n: results.length })}</p>
                 <ul class="space-y-3">
                     {#each results as result (result.url)}
                         <li class="border-base-300 rounded-box border p-4">

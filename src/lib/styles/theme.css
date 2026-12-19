@@ -33,27 +33,29 @@
 }
 
 /*
- * Palette follows the Danto reference (dembrandt extraction): near-black text on white,
- * soft grey chips, and a warm yellow used only as a background or underline, never as text
- * on white (1.5:1). Yellow carries dark text (13:1).
+ * Palette built on Cloud Dancer (#f0eee9, Pantone's 2026 Color of the Year) and the blues of the logo:
+ * light pages sit on Cloud Dancer with the logo's navy for text, dark pages on a navy-black with Cloud Dancer
+ * for text. The logo blue is the one accent, used only as a background or underline, never as text
+ * (2.3:1 on Cloud Dancer); it carries navy text (6:1). Faint text stays at 70% or more, since 60% falls
+ * to 4.2:1 on Cloud Dancer.
  */
 @plugin "daisyui/theme" {
     name: "light";
     default: true;
     color-scheme: light;
 
-    --color-base-100: #ffffff;
-    --color-base-200: #f4f5f7;
-    --color-base-300: #eaecef;
-    --color-base-content: #111111;
-    --color-primary: #f8ce5f;
-    --color-primary-content: #111111;
-    --color-secondary: #5c646a;
+    --color-base-100: #f0eee9;
+    --color-base-200: #e6e3dc;
+    --color-base-300: #d9d5cc;
+    --color-base-content: #112037;
+    --color-primary: #6fa2cf;
+    --color-primary-content: #112037;
+    --color-secondary: #5b5852;
     --color-secondary-content: #ffffff;
     --color-accent: #320101;
     --color-accent-content: #ffffff;
-    --color-neutral: #111111;
-    --color-neutral-content: #ffffff;
+    --color-neutral: #112037;
+    --color-neutral-content: #f0eee9;
     --color-info: #0b6fb0;
     --color-info-content: #ffffff;
     --color-success: #15803d;
@@ -79,18 +81,18 @@
     prefersdark: true;
     color-scheme: dark;
 
-    --color-base-100: #121212;
-    --color-base-200: #1b1c1e;
-    --color-base-300: #2a2c2f;
-    --color-base-content: #f2f2f2;
-    --color-primary: #f8ce5f;
-    --color-primary-content: #111111;
-    --color-secondary: #a3abb1;
+    --color-base-100: #0e1625;
+    --color-base-200: #152036;
+    --color-base-300: #22304a;
+    --color-base-content: #f0eee9;
+    --color-primary: #6fa2cf;
+    --color-primary-content: #112037;
+    --color-secondary: #a9a59d;
     --color-secondary-content: #111111;
     --color-accent: #f2b8a2;
     --color-accent-content: #111111;
-    --color-neutral: #f2f2f2;
-    --color-neutral-content: #121212;
+    --color-neutral: #f0eee9;
+    --color-neutral-content: #0e1625;
     --color-info: #5bb3f0;
     --color-info-content: #111111;
     --color-success: #4ade80;

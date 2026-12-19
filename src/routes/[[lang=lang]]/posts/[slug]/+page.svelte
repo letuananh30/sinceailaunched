@@ -29,7 +29,7 @@
     image={data.ogImage} />
 
 <svelte:head>
-    <!-- Copy buttons on prompts and the current section in the contents; plain script, the page has no app JS -->
+    <!-- Copy buttons on prompts, the current section in the contents, citations that open the sources; plain script, the page has no app JS -->
     <script src="/js/article.js" defer></script>
 </svelte:head>
 
@@ -86,8 +86,12 @@
             </div>
 
             {#if post.sources.length}
-                <section class="border-base-300 mt-10 border-t pt-6" aria-labelledby="sources-heading" data-pagefind-ignore>
-                    <h2 id="sources-heading" class="text-lg">{t(lang, "sources")}</h2>
+                <!-- Closed until the reader asks for it, like the contents on phones; a [n] marker in the body opens it (/js/article.js) -->
+                <details class="border-base-300 mt-10 border-t pt-4" data-sources data-pagefind-ignore>
+                    <summary class="cursor-pointer py-2">
+                        <h2 id="sources-heading" class="inline text-lg">{t(lang, "sources")}</h2>
+                        <span class="text-secondary text-sm tabular-nums">({post.sources.length})</span>
+                    </summary>
                     <ol class="mt-3 list-decimal space-y-2 ps-5 text-sm">
                         {#each post.sources as source, index (source.url)}
                             <!-- Target of the [n] markers in the body -->
@@ -97,12 +101,12 @@
                             </li>
                         {/each}
                     </ol>
-                </section>
+                </details>
             {/if}
 
             {#if data.tags.length}
                 <div class="mt-8 flex flex-wrap items-center gap-2" data-pagefind-ignore>
-                    <span class="text-base-content/60 text-sm">{t(lang, "tags")}:</span>
+                    <span class="text-base-content/70 text-sm">{t(lang, "tags")}:</span>
                     {#each data.tags as tag (tag.id)}
                         <a href={tag.url} class="bg-base-200 hover:bg-primary hover:text-primary-content rounded-full px-3 py-1 text-sm transition-colors">#{tag.label}</a>
                     {/each}
@@ -115,7 +119,7 @@
             <div class="sticky top-24 space-y-6">
                 {#if showToc}
                     <nav aria-label={t(lang, "toc")} data-toc>
-                        <p class="text-base-content/60 mb-2 text-xs font-semibold tracking-wide uppercase">{t(lang, "toc")}</p>
+                        <p class="text-base-content/70 mb-2 text-xs font-semibold tracking-wide uppercase">{t(lang, "toc")}</p>
                         <ul class="space-y-1.5 text-sm">
                             {#each post.toc as entry (entry.id)}
                                 <li class={entry.depth === 3 ? "ps-3" : ""}>

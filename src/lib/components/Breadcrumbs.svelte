@@ -24,7 +24,7 @@
 </svelte:head>
 
 <!-- On small screens the current page is left out: the headline right below says it, and a long title would be cut off -->
-<nav class="breadcrumbs text-base-content/60 py-0 text-sm" aria-label={t(lang, "breadcrumb")}>
+<nav class="breadcrumbs text-base-content/70 py-0 text-sm" aria-label={t(lang, "breadcrumb")}>
     <ul>
         {#each items as item, index (item.url)}
             <li class={index === items.length - 1 ? "max-sm:hidden" : ""}>

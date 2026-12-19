@@ -12,9 +12,9 @@
     let [lead, ...others] = $derived(data.featured);
 
     // The number is baked in at build time for crawlers, then refreshed for the reader's own clock.
-    let days = $state(data.daysSinceLaunch);
+    let days = $state(data.daysSinceAiNamed);
     onMount(() => {
-        days = Math.floor((Date.now() - Date.UTC(2022, 10, 30)) / 86_400_000);
+        days = Math.floor((Date.now() - data.aiNamed) / 86_400_000);
     });
 </script>
 
@@ -58,7 +58,7 @@
                 <a href={topic.url} class="group bg-base-200 hover:bg-base-300 rounded-box p-6 transition-colors">
                     <div class="flex items-baseline justify-between">
                         <span class="group-hover:link-mark font-serif text-lg font-bold">{topic.label}</span>
-                        <span class="text-base-content/60 text-sm">{t(lang, "postsCount", { n: topic.count })}</span>
+                        <span class="text-base-content/70 text-sm">{t(lang, "postsCount", { n: topic.count })}</span>
                     </div>
                     <p class="text-secondary mt-1 text-sm">{topic.children.join(" · ")}</p>
                 </a>

@@ -3,7 +3,8 @@ import type { PageServerLoad } from "./$types";
 import { defaultLocale, type Locale, localize, locales } from "#lib/i18n.js";
 import { categoryUrl, getAllPosts, getCategoryTree, toListItem } from "#lib/server/content.js";
 
-const LAUNCH_DATE = Date.UTC(2022, 10, 30);
+// The Dartmouth proposal of 31 Aug 1955, the first text to name "artificial intelligence"
+const AI_NAMED = Date.UTC(1955, 7, 31);
 
 export const load: PageServerLoad = ({ params }) => {
     const lang = (params.lang ?? defaultLocale) as Locale;
@@ -32,7 +33,8 @@ export const load: PageServerLoad = ({ params }) => {
         latest,
         topics,
         filterOptions: topics.map(({ id, label }) => ({ id, label })),
-        daysSinceLaunch: Math.floor((Date.now() - LAUNCH_DATE) / 86_400_000),
+        aiNamed: AI_NAMED,
+        daysSinceAiNamed: Math.floor((Date.now() - AI_NAMED) / 86_400_000),
         alternates: Object.fromEntries(locales.map((code) => [code, localize(code, "/")])),
     };
 };

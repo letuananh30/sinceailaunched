@@ -15,6 +15,10 @@
 - { id: claude-code, label: { vi: Claude Code, en: Claude Code } }
 - { id: n8n, label: { vi: n8n, en: n8n } }
 - { id: ai-basics, label: { vi: Kiến thức AI cơ bản, en: AI basics } }
+- { id: ai-history, label: { vi: Lịch sử AI, en: AI history } }
+- { id: ai-winter, label: { vi: Mùa đông AI, en: AI winter } }
+- { id: deep-learning, label: { vi: Học sâu (deep learning), en: Deep learning } }
+- { id: generative-ai, label: { vi: AI tạo sinh, en: Generative AI } }
 - { id: ai-agents, label: { vi: AI agent, en: AI agents } }
 - { id: mcp, label: { vi: MCP, en: MCP } }
 - { id: prompts, label: { vi: Câu lệnh (prompt), en: Prompts } }
