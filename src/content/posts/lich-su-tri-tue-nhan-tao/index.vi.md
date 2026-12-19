@@ -2,11 +2,11 @@
 key: lich-su-tri-tue-nhan-tao
 title: "Lịch sử trí tuệ nhân tạo: từ Turing đến ChatGPT và vì sao AI từng hai lần \"đóng băng\""
 slug: lich-su-tri-tue-nhan-tao
-summary: "Trí tuệ nhân tạo ra đời năm 1956, qua hai mùa đông rồi trở lại nhờ dữ liệu, GPU và Transformer. Các mốc chính có nguồn và bài học khi đọc tin AI hôm nay."
+summary: "Trí tuệ nhân tạo ra đời năm 1956, qua hai mùa đông rồi trở lại nhờ dữ liệu, GPU và Transformer. Các mốc chính có nguồn, kèm trải nghiệm AI của tác giả qua từng giai đoạn."
 takeaways:
   - "AI không bắt đầu từ ChatGPT: ngành này đã 70 năm tuổi và từng hai lần hụt hơi vì hứa nhiều hơn làm được."
   - "Đợt trỗi dậy hiện nay đứng trên ba chân: dữ liệu lớn, sức tính toán của GPU và kiến trúc Transformer."
-  - "Khi đọc tin AI, hãy hỏi công nghệ đó đã chạy được ngoài bản demo chưa, cần gì để chạy và ai kiểm tra khi kết quả sai."
+  - "AI làm rất nhanh nhưng vẫn có lúc sai, nên mọi kết quả của AI đều cần người kiểm tra lại."
 category: news
 tags:
   - chatgpt
