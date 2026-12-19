@@ -9,7 +9,11 @@ takeaways:
   - "AI làm rất nhanh nhưng vẫn có lúc sai, nên mọi kết quả của AI đều cần người kiểm tra lại."
 category: news
 tags:
+  - ai-history
   - ai-basics
+  - ai-winter
+  - deep-learning
+  - generative-ai
   - chatgpt
 date: 2026-12-19
 draft: false
