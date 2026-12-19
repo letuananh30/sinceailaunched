@@ -50,6 +50,8 @@
                         · {t(lang, "updated")} <time datetime={post.updated}>{formatDate(post.updated)}</time>
                     {/if}
                     · {t(lang, "minutesRead", { n: post.readingMinutes })}
+                    · <a class="link inline-flex items-center gap-1 align-bottom" href={post.markdown.url} download={post.markdown.file}
+                        ><span class="iconify lucide--file-down size-4" aria-hidden="true"></span>{t(lang, "downloadMarkdown")}</a>
                 </p>
             </header>
 

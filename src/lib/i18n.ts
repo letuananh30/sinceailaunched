@@ -64,6 +64,8 @@ const messages = {
     published: { vi: "Đăng", en: "Published" },
     updated: { vi: "Cập nhật", en: "Updated" },
     minutesRead: { vi: "{n} phút đọc", en: "{n} min read" },
+    downloadMarkdown: { vi: "Tải bản Markdown", en: "Download as Markdown" },
+    originalAt: { vi: "Bản gốc", en: "Original" },
     toc: { vi: "Mục lục", en: "Contents" },
     ad: { vi: "Quảng cáo", en: "Advertisement" },
     newsletterTitle: { vi: "Bản tin", en: "Newsletter" },

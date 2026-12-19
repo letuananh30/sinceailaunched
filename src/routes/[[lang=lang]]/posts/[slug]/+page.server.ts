@@ -44,6 +44,8 @@ export const load: PageServerLoad = ({ params }) => {
             author: post.author,
             sources: post.sources,
             takeaways: tr.takeaways,
+            // The same post as one Markdown file, built by ../[slug].md/+server.ts
+            markdown: { url: tr.url.replace(/\/$/, ".md"), file: `${tr.slug}.md` },
         },
         postKey: post.key,
         topCategory: trail[0].id,
