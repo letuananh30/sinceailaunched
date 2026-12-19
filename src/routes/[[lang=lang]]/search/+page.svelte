@@ -7,6 +7,7 @@
     import { type Locale, localeFromPath, locales, t, writtenIn } from "#lib/i18n.js";
     // Pagefind splits Vietnamese loosely; this keeps only results that really hold the query
     import { keepMatches } from "#lib/search-match.js";
+    import { languagesToMerge, pickResults } from "#lib/search-results.js";
 
     let { data } = $props();
     let lang = $derived(data.lang);
@@ -45,7 +46,8 @@
             await pagefind.init();
             // Posts without a translation are still findable, marked with their language like in lists.
             // Pagefind skips a merge whose path equals the primary one, so the same bundle is named by full URL.
-            for (const other of locales.filter((code) => code !== lang)) {
+            const entry = (await (await fetch("/pagefind/pagefind-entry.json")).json()) as { languages: Record<string, unknown> };
+            for (const other of languagesToMerge(Object.keys(entry.languages), lang, locales)) {
                 await pagefind.mergeIndex(`${window.location.origin}/pagefind/`, { language: other });
             }
         } catch {
@@ -83,9 +85,7 @@
             })
             // With no post on the site Pagefind finds no data-pagefind-body and indexes every page instead
             .filter((r) => POST_PATH.test(r.url));
-        // Same rule as the lists: the other language only shows when the post has no version in this one.
-        const ownKeys = new Set(matched.filter((r) => r.lang === lang).map((r) => r.meta.key));
-        results = matched.filter((r) => r.lang === lang || !ownKeys.has(r.meta.key)).slice(0, MAX_RESULTS);
+        results = pickResults(matched, lang, MAX_RESULTS);
         searched = true;
     };
 
