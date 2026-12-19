@@ -58,7 +58,7 @@
                 <a href={topic.url} class="group bg-base-200 hover:bg-base-300 rounded-box p-6 transition-colors">
                     <div class="flex items-baseline justify-between">
                         <span class="group-hover:link-mark font-serif text-lg font-bold">{topic.label}</span>
-                        <span class="text-base-content/60 text-sm">{t(lang, "postsCount", { n: topic.count })}</span>
+                        <span class="text-base-content/70 text-sm">{t(lang, "postsCount", { n: topic.count })}</span>
                     </div>
                     <p class="text-secondary mt-1 text-sm">{topic.children.join(" · ")}</p>
                 </a>

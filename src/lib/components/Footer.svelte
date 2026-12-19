@@ -28,7 +28,7 @@
                     {localeName[other]}
                 </a>
                 {#if untranslated}
-                    <span class="text-base-content/60 text-xs">
+                    <span class="text-base-content/70 text-xs">
                         ({t(lang, "pageNoTranslation", { lang: localeNameIn[lang][other] })})
                     </span>
                 {/if}
@@ -42,7 +42,7 @@
             </button>
         </div>
     </div>
-    <div class="text-base-content/60 container pb-8 text-xs">
+    <div class="text-base-content/70 container pb-8 text-xs">
         © {new Date().getFullYear()} Since AI Launched.
         {#each t(lang, "licenseNote", { license: "\u0000" }).split("\u0000") as part, index (index)}
             {#if index > 0}<a class="link" rel="license" href={licenseUrl}>CC BY-ND 4.0</a>{/if}{part}

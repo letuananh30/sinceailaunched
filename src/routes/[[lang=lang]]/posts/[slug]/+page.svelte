@@ -102,7 +102,7 @@
 
             {#if data.tags.length}
                 <div class="mt-8 flex flex-wrap items-center gap-2" data-pagefind-ignore>
-                    <span class="text-base-content/60 text-sm">{t(lang, "tags")}:</span>
+                    <span class="text-base-content/70 text-sm">{t(lang, "tags")}:</span>
                     {#each data.tags as tag (tag.id)}
                         <a href={tag.url} class="bg-base-200 hover:bg-primary hover:text-primary-content rounded-full px-3 py-1 text-sm transition-colors">#{tag.label}</a>
                     {/each}
@@ -115,7 +115,7 @@
             <div class="sticky top-24 space-y-6">
                 {#if showToc}
                     <nav aria-label={t(lang, "toc")} data-toc>
-                        <p class="text-base-content/60 mb-2 text-xs font-semibold tracking-wide uppercase">{t(lang, "toc")}</p>
+                        <p class="text-base-content/70 mb-2 text-xs font-semibold tracking-wide uppercase">{t(lang, "toc")}</p>
                         <ul class="space-y-1.5 text-sm">
                             {#each post.toc as entry (entry.id)}
                                 <li class={entry.depth === 3 ? "ps-3" : ""}>

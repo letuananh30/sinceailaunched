@@ -116,7 +116,7 @@
                 aria-label={t(lang, "search")}
                 autofocus />
         </label>
-        <p class="text-base-content/60 mt-2 text-sm">{t(lang, "searchHint")}</p>
+        <p class="text-base-content/70 mt-2 text-sm">{t(lang, "searchHint")}</p>
 
         <div class="mt-4">
             <FilterChips options={data.categories} selected={category} {lang} onpick={pick} />
@@ -126,7 +126,7 @@
             {#if searched && results.length === 0}
                 <p class="text-base-content/70">{t(lang, "searchNoResults", { q: query })}</p>
             {:else if searched}
-                <p class="text-base-content/60 mb-3 text-sm">{t(lang, "postsCount", { n: results.length })}</p>
+                <p class="text-base-content/70 mb-3 text-sm">{t(lang, "postsCount", { n: results.length })}</p>
                 <ul class="space-y-3">
                     {#each results as result (result.url)}
                         <li class="border-base-300 rounded-box border p-4">
