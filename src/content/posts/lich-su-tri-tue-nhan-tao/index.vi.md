@@ -140,7 +140,7 @@ Ngày 12/6/2017, Ashish Vaswani và bảy đồng tác giả đăng bài báo "A
 
 GPT-4 của OpenAI được xây dựng trên kiến trúc này. GPT-4 thuộc loại **mô hình ngôn ngữ lớn**, tức chương trình được huấn luyện trên lượng văn bản khổng lồ để viết tiếp văn bản. Theo báo cáo kỹ thuật của OpenAI, GPT-4 dựa trên Transformer và được huấn luyện để dự đoán từ tiếp theo. Nói đơn giản, cốt lõi của chatbot hiện nay vẫn là hướng tự học từ dữ liệu mà Samuel và Rosenblatt theo đuổi từ thập niên 1950, chỉ có điều ở quy mô lớn hơn rất nhiều.
 
-Ngày 30/11/2022, OpenAI ra mắt ChatGPT, được huấn luyện thêm cho việc trò chuyện từ một mô hình thuộc dòng GPT-3.5, chứ không phải GPT-3 như một số bài viết vẫn ghi [4]. Điểm mới của ChatGPT không nằm ở một thuật toán chưa ai biết, mà ở chỗ người dùng phổ thông chỉ cần gõ vào khung chat là dùng được mô hình ngôn ngữ lớn. Nếu bạn dùng chatbot hằng ngày, bài [ba thói quen giúp câu lệnh gửi AI rõ ràng hơn](/posts/clear-prompts-three-habits/) có vài gợi ý để câu trả lời dùng được ngay từ lần đầu.
+Ngày 30/11/2022, OpenAI ra mắt ChatGPT, được huấn luyện thêm cho việc trò chuyện từ một mô hình thuộc dòng GPT-3.5, chứ không phải GPT-3 như một số bài viết vẫn ghi [4]. Điểm mới của ChatGPT không nằm ở một thuật toán chưa ai biết, mà ở chỗ người dùng phổ thông chỉ cần gõ vào khung chat là dùng được mô hình ngôn ngữ lớn.
 
 ## Những bước phát triển của AI từ năm 2023 đến nay
 
