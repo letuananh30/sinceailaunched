@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import categoriesSource from "../../content/categories.yml?raw";
 import tagsSource from "../../content/tags.yml?raw";
-import { type Locale, locales, localize, t } from "#lib/i18n.js";
+import { type Locale, locales, localize, siteUrl, t } from "#lib/i18n.js";
 import { cleanHtml, findViolations, linkProblem } from "#lib/server/sanitize.js";
 import type { CategoryNode, ListItem, PostTranslation, Source, TocEntry } from "#lib/types.js";
 
@@ -217,6 +217,27 @@ const renderMarkdown = (source: string, file: string, key: string, lang: Locale,
     return { bodyBefore: cleanHtml(before), bodyAfter: cleanHtml(after), toc };
 };
 
+/**
+ * The body as readers download it (/posts/<slug>.md): post images, site links and links within the page become
+ * full URLs, so the file still works away from the site. Citations stay "[n]", matching the numbered sources at
+ * the end of the file.
+ */
+const portableMarkdown = (source: string, key: string, file: string, sourceCount: number, pageUrl: string) => {
+    const marked = new Marked({ extensions: [citations(sourceCount, file)] });
+    const swaps = new Map<string, string>();
+    marked.walkTokens(marked.lexer(source), (token) => {
+        if (token.type !== "image" && token.type !== "link") return;
+        const typed = /\]\(\s*<?([^\s)>]+)/.exec(token.raw)?.[1];
+        if (!typed) return;
+        const url =
+            token.type === "image" ? resolvePostImage(typed, key, file) : typed.startsWith("#") ? `${pageUrl}${typed}` : typed;
+        if (url.startsWith("/")) swaps.set(token.raw, token.raw.replace(typed, `${siteUrl}${url}`));
+    });
+    let out = source;
+    for (const [raw, absolute] of swaps) out = out.split(raw).join(absolute);
+    return out;
+};
+
 /** Words per minute; Vietnamese syllables are space-separated, so a word count works for both languages. */
 const readingMinutes = (text: string) => Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 220));
 
@@ -300,6 +321,7 @@ for (const [key, files] of filesByKey) {
             readingMinutes: readingMinutes(body),
             takeaways: tr.takeaways,
             ...renderMarkdown(body, file, key, lang, own.sources.length),
+            markdown: portableMarkdown(body, key, file, own.sources.length, postUrl(lang, tr.slug)),
         };
     }
 

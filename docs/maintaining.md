@@ -45,7 +45,7 @@ key: ai-and-jobs            # must equal the folder name
 title: "..."                # empty = this language is not written yet
 slug: ascii-words-with-dashes   # the URL, never change it after publishing
 summary: "40-200 characters. Shown under the title, on cards and as the meta description."
-takeaways:                  # optional, at most 3: what it means for the reader, shown at the top
+takeaways:                  # optional, at most 3: the post's main points, shown at the top as "Những điểm chính"
   - "..."
 category: news              # an id from src/content/categories.yml
 tags: [chatgpt]             # ids from src/content/tags.yml

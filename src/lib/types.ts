@@ -26,8 +26,10 @@ export type PostTranslation = {
     bodyBefore: string;
     bodyAfter: string;
     toc: TocEntry[];
-    /** What the post means for the reader, in two or three sentences; empty when not written */
+    /** The post's main points, at most three, shown at the top as its highlight; empty when not written */
     takeaways: string[];
+    /** The body as Markdown for the download, with images and site links as full URLs */
+    markdown: string;
 };
 
 /** A post as shown in a list, already resolved for the page language. */
