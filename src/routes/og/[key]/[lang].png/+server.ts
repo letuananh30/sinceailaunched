@@ -30,8 +30,11 @@ const fontFile = (subset: string, weight: number) =>
 const SUBSETS = ["vietnamese", "latin", "latin-ext"];
 const FONT_STACK = SUBSETS.map((subset) => `BVP-${subset}`).join(", ");
 const SERIF_STACK = SUBSETS.map((subset) => `Serif-${subset}`).join(", ");
+// Satori cannot read variable fonts, so the headline uses the static Literata package
 const serifFile = (subset: string) =>
-    readFileSync(resolve("node_modules/@fontsource/noto-serif/files", `noto-serif-${subset}-700-normal.woff`));
+    readFileSync(resolve("node_modules/@fontsource/literata/files", `literata-${subset}-700-normal.woff`));
+// The site's badge artwork, inlined so Satori needs no file access while rendering
+const BADGE = `data:image/png;base64,${readFileSync(resolve("static/images/brand/since-ai.png")).toString("base64")}`;
 const fonts = [
     ...SUBSETS.flatMap((subset) =>
         [400, 700].map((weight) => ({
@@ -41,7 +44,7 @@ const fonts = [
             style: "normal" as const,
         })),
     ),
-    // Headlines use Noto Serif Bold, like the site
+    // Headlines use Literata Bold, like the site
     ...SUBSETS.map((subset) => ({
         name: `Serif-${subset}`,
         data: serifFile(subset),
@@ -84,25 +87,21 @@ export const GET: RequestHandler = async ({ params }) => {
                 // Without this the padding is added to the 100% size and the right and bottom edges are cut off
                 boxSizing: "border-box",
                 padding: "72px",
-                background: "#111111",
-                color: "#f2f2f2",
+                // The dark theme's navy-black and Cloud Dancer text
+                background: "#0e1625",
+                color: "#f0eee9",
                 fontFamily: FONT_STACK,
             },
             [
-                el("div", { display: "flex", fontSize: 34, fontWeight: 700 }, [
-                    el("span", {}, "Since"),
-                    el(
-                        "span",
-                        { background: "#f8ce5f", color: "#111111", borderRadius: "8px", padding: "0 10px", margin: "0 6px" },
-                        "AI",
-                    ),
+                el("div", { display: "flex", alignItems: "center", gap: "14px", fontSize: 40, fontWeight: 700 }, [
+                    { type: "img", props: { src: BADGE, width: 60, height: 60 } },
                     el("span", {}, "Launched"),
                 ]),
                 el("div", { display: "flex", flexDirection: "column", gap: "20px" }, [
-                    kicker ? el("div", { fontSize: 28, color: "#a3abb1" }, kicker) : el("div", {}, ""),
+                    kicker ? el("div", { fontSize: 28, color: "#a9a59d" }, kicker) : el("div", {}, ""),
                     el("div", { fontFamily: SERIF_STACK, fontSize: title.length > 60 ? 56 : 66, fontWeight: 700, lineHeight: 1.15 }, title),
                 ]),
-                el("div", { fontSize: 26, color: "#a3abb1" }, "sinceailaunched.com"),
+                el("div", { fontSize: 26, color: "#a9a59d" }, "sinceailaunched.com"),
             ],
         ) as never,
         { width: 1200, height: 630, fonts },
