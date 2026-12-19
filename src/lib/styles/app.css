@@ -111,7 +111,7 @@ body {
 }
 
 /*
- * One mark, one meaning: the blue bar belongs to "What it means for you".
+ * One mark, one meaning: the blue bar belongs to the post's key points.
  * A quote gets a neutral bar; a prompt to paste is a labelled box with a Copy button (/js/article.js).
  */
 .article-body :where(blockquote) {

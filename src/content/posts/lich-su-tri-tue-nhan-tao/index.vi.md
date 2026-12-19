@@ -4,9 +4,9 @@ title: "Lịch sử trí tuệ nhân tạo: từ Turing đến AI tạo sinh và
 slug: lich-su-tri-tue-nhan-tao
 summary: "Trí tuệ nhân tạo ra đời năm 1956, qua hai mùa đông rồi trở lại nhờ dữ liệu, GPU và Transformer. Các mốc chính có nguồn, kèm trải nghiệm AI của tác giả qua từng giai đoạn."
 takeaways:
-  - "AI không bắt đầu từ ChatGPT: ngành này đã 70 năm tuổi và từng hai lần hụt hơi vì hứa nhiều hơn làm được."
-  - "Đợt trỗi dậy hiện nay đứng trên ba chân: dữ liệu lớn, sức tính toán của GPU và kiến trúc Transformer."
-  - "AI làm rất nhanh nhưng vẫn có lúc sai, nên mọi kết quả của AI đều cần người kiểm tra lại."
+  - "AI không bắt đầu từ ChatGPT hay Gemini: ngành này ra đời năm 1956 và đến nay đã 70 năm tuổi."
+  - "AI từng hai lần rơi vào mùa đông vì lời hứa đi trước công nghệ."
+  - "Hướng cho máy tự học từ dữ liệu chỉ vượt lên từ năm 2012, khi dữ liệu lớn, GPU và học sâu cùng hội tụ. Chatbot hiện nay vẫn đi theo hướng ấy."
 category: news
 tags:
   - ai-history

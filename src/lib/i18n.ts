@@ -54,7 +54,7 @@ const messages = {
     breadcrumb: { vi: "Vị trí trang", en: "Breadcrumb" },
     tags: { vi: "Thẻ", en: "Tags" },
     readNext: { vi: "Đọc tiếp", en: "Read next" },
-    takeaways: { vi: "Ý nghĩa với bạn", en: "What it means for you" },
+    takeaways: { vi: "Những điểm chính", en: "Key points" },
     sources: { vi: "Nguồn tham khảo", en: "Sources" },
     prompt: { vi: "Câu lệnh mẫu", en: "Prompt" },
     copy: { vi: "Sao chép", en: "Copy" },
