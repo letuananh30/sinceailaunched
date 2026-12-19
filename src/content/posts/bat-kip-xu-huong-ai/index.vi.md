@@ -96,7 +96,7 @@ sources:
 
 Nhìn lại năm 2026, tôi thấy hai xu hướng AI rõ nhất. Thứ nhất, AI đã chuyển từ trả lời câu hỏi sang tự làm việc. Thứ hai, dòng tiền đầu tư đổ mạnh vào các startup AI, kể cả những công ty chỉ làm cho một ngành. Claude của Anthropic cho thấy cả quãng đường ấy: ra mắt từ tháng 3/2023, đến năm 2025 mới gây tiếng vang nhờ Claude Code, rồi tháng 11/2026 Anthropic lên sàn Nasdaq.
 
-Tôi là người bắt kịp AI khá muộn: phải đến đầu năm 2026 tôi mới bắt đầu dùng Claude. Bài này kể lại câu chuyện của Claude, những startup AI đang lên và những ý tưởng cùng thời không trụ được. Điều tôi rút ra là một ý tưởng AI cần nhiều năm mới chín, còn người ngoài như tôi thường chỉ nhìn thấy khi ý tưởng đã chín. Cuối bài là ba bài học và một việc bạn có thể làm ngay trong tuần này.
+Tôi là người bắt kịp AI khá muộn: phải đến đầu năm 2026 tôi mới bắt đầu dùng Claude. Bài này kể lại câu chuyện của Claude, những startup AI đang lên và những ý tưởng cùng thời không trụ được. Điều tôi rút ra là một ý tưởng AI cần nhiều năm mới chín, còn người ngoài như tôi thường chỉ nhìn thấy khi ý tưởng đã chín. Phần AI phát triển thế nào trước khi có Claude, tôi đã kể trong bài [Lịch sử trí tuệ nhân tạo](/posts/lich-su-tri-tue-nhan-tao/).
 
 ## Xu hướng AI hiện nay là gì?
 
@@ -149,13 +149,3 @@ Năm 2026, Anthropic tăng tốc. Tháng 2, công ty gọi 30 tỷ USD với m�
 Đọc những con số ấy, tôi hơi tiếc vì đã không đầu tư vào Anthropic sớm hơn. Nhưng nghĩ lại, trước tháng 11/2026 Anthropic chưa bán cổ phiếu ra công chúng, cổ phần chỉ nằm trong tay nhân viên và các nhà đầu tư như Amazon [25]. Thứ tôi thật sự bỏ lỡ là hai năm lẽ ra đã có thể học dùng AI sớm hơn.
 
 Phần này kể lại cảm nghĩ của tôi, không nhằm khuyên bạn mua hay bán cổ phiếu nào.
-
-## Những bài học rút ra và việc bạn có thể làm ngay
-
-Câu chuyện của Claude, EliseAI và Adept để lại cho tôi ba bài học.
-
-1. Ngày ra mắt chưa phải ngày thành công. Claude ra mắt năm 2023 nhưng hai năm sau mới gây tiếng vang, khi đã làm được việc thật.
-2. Xu hướng thật có người dùng và có tiền đi kèm. Một lời dự báo chỉ thành xu hướng khi có người trả tiền cho sản phẩm.
-3. Bắt kịp AI không cần mua cổ phiếu. Thứ bạn nắm được ngay là cách dùng công cụ cho công việc của mình.
-
-Tuần này, bạn hãy chọn một việc mình lặp lại nhiều lần, như tổng hợp báo cáo hay trả lời email của khách hàng. Hãy giao việc đó cho một trợ lý AI như Claude, rồi tự kiểm tra lại kết quả. Nếu muốn hiểu AI đã phát triển thế nào trước khi có Claude, bạn có thể đọc thêm bài [Lịch sử trí tuệ nhân tạo](/posts/lich-su-tri-tue-nhan-tao/).
