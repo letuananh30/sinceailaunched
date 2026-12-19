@@ -156,4 +156,4 @@ Cuối năm 2022, ChatGPT ra mắt và lần đầu tiên tôi thấy máy trò 
 
 Đến nay, AI đã thành công cụ tôi dùng thường xuyên, và tôi đã thấy tận mắt AI làm rất nhanh nhưng cũng có lúc sai. Vì thế, tôi coi AI như một đồng nghiệp giỏi mà mọi kết quả đều cần người review, giống như những đoạn code tôi vẫn duyệt mỗi ngày.
 
-Lần tới đọc một tin AI mới, bạn hãy tự hỏi công nghệ đó đã chạy được ngoài bản demo chưa, cần những gì để chạy và ai sẽ phát hiện khi kết quả sai.
+Còn bạn thì sao? AI đã bước vào cuộc sống, công việc hay việc học của bạn từ khi nào, và đến nay đã thay đổi những gì?
