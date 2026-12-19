@@ -12,9 +12,9 @@
     let [lead, ...others] = $derived(data.featured);
 
     // The number is baked in at build time for crawlers, then refreshed for the reader's own clock.
-    let days = $state(data.daysSinceLaunch);
+    let days = $state(data.daysSinceAiNamed);
     onMount(() => {
-        days = Math.floor((Date.now() - Date.UTC(2022, 10, 30)) / 86_400_000);
+        days = Math.floor((Date.now() - data.aiNamed) / 86_400_000);
     });
 </script>
 

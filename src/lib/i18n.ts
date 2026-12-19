@@ -35,7 +35,7 @@ const messages = {
         vi: "Điều gì đã thay đổi kể từ khi AI ra đời, và nó có ý nghĩa gì.",
         en: "What changed since AI launched, and what it means.",
     },
-    daysSince: { vi: "ngày kể từ khi ChatGPT ra mắt (30/11/2022)", en: "days since ChatGPT launched (Nov 30, 2022)" },
+    daysSince: { vi: "ngày kể từ khi thuật ngữ AI ra đời (31/8/1955)", en: "days since the term AI was coined (Aug 31, 1955)" },
     featured: { vi: "Chọn lọc", en: "Editor's picks" },
     latest: { vi: "Bài mới", en: "Latest" },
     all: { vi: "Tất cả", en: "All" },
