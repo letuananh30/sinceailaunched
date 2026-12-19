@@ -1,5 +1,6 @@
 // What reading needs on top of an article's static HTML (article pages ship no app JS):
-// a Copy button on each prompt, and the section being read marked in the table of contents.
+// a Copy button on each prompt, the section being read marked in the table of contents, and the closed
+// sources list opened when a citation points into it.
 (function () {
     function addCopyButtons() {
         var body = document.querySelector(".article-body");
@@ -93,9 +94,31 @@
         update();
     }
 
+    // The sources list starts closed; a [n] marker, or a link that arrives with #source-n, opens it first
+    // so the browser can scroll to the source and highlight it
+    function openSourcesForCitations() {
+        var sources = document.querySelector("details[data-sources]");
+        if (!sources) return;
+        var citation = /^#source-\d+$/;
+
+        document.addEventListener("click", function (event) {
+            var link = event.target.closest && event.target.closest("a[href^='#source-']");
+            if (link && citation.test(link.getAttribute("href"))) sources.open = true;
+        });
+        window.addEventListener("hashchange", function () {
+            if (citation.test(location.hash)) sources.open = true;
+        });
+        if (citation.test(location.hash)) {
+            sources.open = true;
+            var target = document.getElementById(location.hash.slice(1));
+            if (target) target.scrollIntoView();
+        }
+    }
+
     function run() {
         addCopyButtons();
         markCurrentSection();
+        openSourcesForCitations();
     }
 
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
