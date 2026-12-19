@@ -14,6 +14,7 @@
 - { id: cursor, label: { vi: Cursor, en: Cursor } }
 - { id: claude-code, label: { vi: Claude Code, en: Claude Code } }
 - { id: n8n, label: { vi: n8n, en: n8n } }
+- { id: ai-basics, label: { vi: Kiến thức AI cơ bản, en: AI basics } }
 - { id: ai-agents, label: { vi: AI agent, en: AI agents } }
 - { id: mcp, label: { vi: MCP, en: MCP } }
 - { id: prompts, label: { vi: Câu lệnh (prompt), en: Prompts } }
