@@ -149,3 +149,7 @@ Năm 2026, Anthropic tăng tốc. Tháng 2, công ty gọi 30 tỷ USD với m�
 Đọc những con số ấy, tôi hơi tiếc vì đã không đầu tư vào Anthropic sớm hơn. Nhưng nghĩ lại, trước tháng 11/2026 Anthropic chưa bán cổ phiếu ra công chúng, cổ phần chỉ nằm trong tay nhân viên và các nhà đầu tư như Amazon [25]. Thứ tôi thật sự bỏ lỡ là hai năm lẽ ra đã có thể học dùng AI sớm hơn.
 
 Phần này kể lại cảm nghĩ của tôi, không nhằm khuyên bạn mua hay bán cổ phiếu nào.
+
+## Bắt kịp xu hướng AI muộn vẫn chưa phải là quá muộn
+
+Claude và EliseAI đi được đến lúc ý tưởng chín, còn Adept có ý tưởng sớm nhưng không đủ sức chờ. Người ngoài chỉ nhìn thấy ý tưởng ở giai đoạn cuối ấy, nên dễ nghĩ mình đã đến muộn. Thực ra, lúc ý tưởng chín cũng là lúc sản phẩm đủ tốt để dùng vào việc thật. Khác với cổ phiếu Anthropic trước ngày lên sàn, những công cụ ấy bạn có thể bắt đầu dùng ngay hôm nay.
