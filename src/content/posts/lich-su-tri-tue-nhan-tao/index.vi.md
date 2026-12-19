@@ -1,6 +1,6 @@
 ---
 key: lich-su-tri-tue-nhan-tao
-title: "Lịch sử trí tuệ nhân tạo: từ Turing đến ChatGPT và vì sao AI từng hai lần \"đóng băng\""
+title: "Lịch sử trí tuệ nhân tạo: từ Turing đến AI tạo sinh và vì sao AI từng hai lần \"đóng băng\""
 slug: lich-su-tri-tue-nhan-tao
 summary: "Trí tuệ nhân tạo ra đời năm 1956, qua hai mùa đông rồi trở lại nhờ dữ liệu, GPU và Transformer. Các mốc chính có nguồn, kèm trải nghiệm AI của tác giả qua từng giai đoạn."
 takeaways:
@@ -64,7 +64,7 @@ sources:
     url: "https://www.ctda.hcmus.edu.vn/wp-content/uploads/2016/01/CTT303_Co-so-tri-tue-nhan-tao.pdf"
 ---
 
-Trí tuệ nhân tạo (AI) không bắt đầu từ ChatGPT. Ngành này chính thức ra đời tại hội thảo Dartmouth năm 1956, còn tên gọi thì đã có từ năm trước. Bảy mươi năm sau đó là một chặng đường nhiều thăng trầm, với hai lần "mùa đông" khi tiền và sự quan tâm rút đi gần hết. Xuyên suốt chặng đường ấy là cuộc đua giữa hai hướng đi: viết sẵn luật để máy làm theo, hay để máy tự học từ dữ liệu. Hướng thứ hai chỉ thật sự vượt lên từ năm 2012, và chính hướng này dẫn tới ChatGPT.
+Trí tuệ nhân tạo (AI) không bắt đầu từ ChatGPT hay Gemini. Ngành này chính thức ra đời tại hội thảo Dartmouth năm 1956, còn tên gọi thì đã có từ năm trước. Bảy mươi năm sau đó là một chặng đường nhiều thăng trầm, với hai lần "mùa đông" khi tiền và sự quan tâm rút đi gần hết. Xuyên suốt chặng đường ấy là cuộc đua giữa hai hướng đi: viết sẵn luật để máy làm theo, hay để máy tự học từ dữ liệu. Hướng thứ hai chỉ thật sự vượt lên từ năm 2012, và chính hướng này dẫn tới **AI tạo sinh** (generative AI), loại AI tự tạo ra văn bản hay hình ảnh theo yêu cầu, như các chatbot ngày nay.
 
 ## Những cột mốc quan trọng trong lịch sử trí tuệ nhân tạo
 
@@ -132,7 +132,7 @@ Năm 2012, dữ liệu, phần cứng và thuật toán cùng hội tụ trong A
 
 Từ đây, hướng tự học vượt lên dẫn trước, và sự kiện năm 2012 thường được xem là khởi đầu cho làn sóng phát triển thứ ba của AI. Bốn năm sau, tháng 3/2016 tại Seoul, AlphaGo của DeepMind thắng kỳ thủ cờ vây Lee Sedol với tỉ số 4 – 1.
 
-## Từ Transformer đến ChatGPT: bước tiến của mô hình ngôn ngữ
+## Từ Transformer đến ChatGPT: AI tạo sinh đến với người dùng phổ thông
 
 Ngày 12/6/2017, Ashish Vaswani và bảy đồng tác giả đăng bài báo "Attention Is All You Need", giới thiệu kiến trúc mạng nơ-ron mới có tên **Transformer**. Transformer chỉ dựa vào cơ chế "attention": khi xử lý một từ, mô hình tự xác định những từ nào khác trong câu là quan trọng nhất để hiểu từ đó.
 
@@ -154,6 +154,6 @@ Những năm đầu đi làm, AI xuất hiện dày đặc trên báo và mạng
 
 Cuối năm 2022, ChatGPT ra mắt và lần đầu tiên tôi thấy máy trò chuyện tự nhiên đến vậy. Cảm giác đầu tiên là bất ngờ, ngay sau đó là nghi ngờ: câu trả lời rất trôi chảy, nhưng tôi không chắc câu nào đúng, câu nào sai.
 
-Đến nay, AI đã thành công cụ tôi dùng thường xuyên, và tôi đã thấy tận mắt AI làm rất nhanh nhưng cũng có lúc sai. Vì thế, tôi coi AI như một đồng nghiệp giỏi mà mọi kết quả đều cần người review, giống như những đoạn code tôi vẫn duyệt mỗi ngày.
+Đến nay, AI đã thành công cụ tôi dùng thường xuyên, chẳng hạn Claude Code khi làm chính trang web này. Tôi đã thấy tận mắt AI làm rất nhanh nhưng cũng có lúc sai. Vì thế, tôi coi AI như một đồng nghiệp giỏi mà mọi kết quả đều cần người review, giống như những đoạn code tôi vẫn duyệt mỗi ngày.
 
 Còn bạn thì sao? AI đã bước vào cuộc sống, công việc hay việc học của bạn từ khi nào, và đến nay đã thay đổi những gì?
