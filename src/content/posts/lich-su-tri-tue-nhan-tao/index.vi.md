@@ -66,7 +66,7 @@ sources:
 
 Trí tuệ nhân tạo (AI) không bắt đầu từ ChatGPT. Ngành này chính thức ra đời tại hội thảo Dartmouth năm 1956, còn tên gọi thì đã có từ năm trước. Bảy mươi năm sau đó là một chặng đường nhiều thăng trầm, với hai lần "mùa đông" khi tiền và sự quan tâm rút đi gần hết. Xuyên suốt chặng đường ấy là cuộc đua giữa hai hướng đi: viết sẵn luật để máy làm theo, hay để máy tự học từ dữ liệu. Hướng thứ hai chỉ thật sự vượt lên từ năm 2012, và chính hướng này dẫn tới ChatGPT.
 
-Bài viết dành cho người đi làm và sinh viên đang dùng AI hằng ngày, muốn biết công nghệ này từ đâu ra và nên tin đến mức nào. Đọc xong, bạn sẽ có vài câu hỏi đơn giản để tự đánh giá mỗi tin tức AI mới.
+Nếu bạn đang đi học hay đi làm và dùng AI mỗi ngày, hiểu lịch sử của AI sẽ giúp bạn biết công nghệ này từ đâu mà có và nên tin tới đâu. Cuối bài là vài câu hỏi đơn giản để bạn tự đánh giá mỗi khi đọc tin tức mới về AI.
 
 ## Những cột mốc quan trọng trong lịch sử trí tuệ nhân tạo
 
