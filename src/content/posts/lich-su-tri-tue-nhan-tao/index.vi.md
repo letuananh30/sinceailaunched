@@ -146,7 +146,7 @@ Từ năm 2023, AI không còn chỉ là chuyện của phòng thí nghiệm mà
 
 Với hướng tự học, giải Nobel năm 2024 khép lại một vòng dài. Từ lúc mạng nơ-ron bị cắt tài trợ năm 1969 đến khi được trao Nobel là hơn năm mươi năm, và tên tuổi Geoffrey Hinton gắn với ba cột mốc trên chặng đường ấy: lan truyền ngược năm 1986, AlexNet năm 2012 và giải Nobel năm 2024. Bài viết dừng ở những mốc đã được kiểm chứng. Các sản phẩm mới ra mắt hằng tháng sẽ được đề cập trong những bài riêng.
 
-## Lịch sử AI qua trải nghiệm của một lập trình viên
+## Lịch sử AI qua trải nghiệm của tôi
 
 Những năm đi học, từ khoảng 2012 đến 2016, AI với tôi là chuyện của sách vở và phim ảnh. Tôi biết đến AI qua môn Cơ sở trí tuệ nhân tạo, một môn học khó. Theo đề cương môn này của trường, sinh viên học cách cho máy giải bài toán bằng tìm kiếm (như thuật toán A* hay tìm nước đi trong trò chơi), biểu diễn tri thức bằng logic để máy tự suy luận và xây dựng hệ chuyên gia, rồi mới đến vài thuật toán học máy cơ bản như cây quyết định. Nhìn lại, môn học gói gọn đúng hai hướng đi trong bài này là viết luật và cho máy tự học, nhưng chưa có học sâu, dù AlexNet đã thắng cuộc thi ImageNet từ năm 2012. Ngoài giờ học, tôi biết thêm về AI qua những bản tin máy thắng người trong các trò chơi, như AlphaGo năm 2016, nhưng chưa hình dung được AI sẽ chạm vào công việc của mình ra sao. Cảm giác lúc ấy là tò mò nhiều hơn tin tưởng.
 
