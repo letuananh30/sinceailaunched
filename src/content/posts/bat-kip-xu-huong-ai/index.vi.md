@@ -153,3 +153,5 @@ Phần này kể lại cảm nghĩ của tôi, không nhằm khuyên bạn mua h
 ## Bắt kịp xu hướng AI muộn vẫn chưa phải là quá muộn
 
 Claude và EliseAI đi được đến lúc ý tưởng chín, còn Adept có ý tưởng sớm nhưng không đủ sức chờ. Người ngoài chỉ nhìn thấy ý tưởng ở giai đoạn cuối ấy, nên dễ nghĩ mình đã đến muộn. Thực ra, lúc ý tưởng chín cũng là lúc sản phẩm đủ tốt để dùng vào việc thật. Khác với cổ phiếu Anthropic trước ngày lên sàn, những công cụ ấy bạn có thể bắt đầu dùng ngay hôm nay.
+
+Riêng tôi, trong đầu đang manh nha một ý tưởng. Liệu một người có thể lập một công ty outsource (nhận làm phần mềm theo đơn đặt hàng của khách) chỉ có một thành viên, nhưng nhờ AI agent mà làm được phần việc của nhiều lập trình viên hay không? Tôi chưa có câu trả lời. Câu chuyện của EliseAI và Adept nhắc tôi rằng ý tưởng ấy, nếu đúng, cũng sẽ cần thời gian và đủ sức để chờ đến lúc chín.
