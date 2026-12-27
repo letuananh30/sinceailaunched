@@ -9,8 +9,10 @@ takeaways:
   - "Để thích ứng, tôi theo dõi công nghệ mới, học cách làm việc hiệu quả với AI, chuẩn bị một chút tài chính và giữ tinh thần lạc quan."
 category: news
 tags:
+  - ai-at-work
+  - programming-career
+  - layoff
   - claude
-  - claude-code
 date: 2026-12-27
 draft: false
 author: "Lê Tuấn Anh"

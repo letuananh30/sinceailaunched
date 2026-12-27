@@ -29,3 +29,6 @@
 - { id: comparisons, label: { vi: So sánh, en: Comparisons } }
 - { id: spreadsheets, label: { vi: Excel & bảng tính, en: Spreadsheets } }
 - { id: ai-vietnamese, label: { vi: AI với tiếng Việt, en: AI in Vietnamese } }
+- { id: ai-at-work, label: { vi: AI trong công việc, en: AI at work } }
+- { id: programming-career, label: { vi: Nghề lập trình, en: Programming career } }
+- { id: layoff, label: { vi: Layoff, en: Layoffs } }
