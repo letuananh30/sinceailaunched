@@ -99,6 +99,13 @@ differs between languages, a slug is reused, a summary is outside 40-200 charact
 Edit both by hand. Renaming or deleting an id that a post still uses makes the build fail
 (the deploy stops and the site stays as it was); move those posts first.
 
+## My Feed
+
+`/feed/` shows the photos listed in `src/content/feed/feed.yml`, in file order; the notes at the top of that file
+explain its fields. An entry is a group of photos under one caption; `rows` sets how they are arranged. To add
+one, put the photos in `src/content/feed/` and write the caption in both languages.
+`npm test` refuses a photo that still carries EXIF data, because a phone writes the place it was taken there.
+
 ## Services (src/lib/config.ts)
 
 Each service stays off until its value is filled in; nothing fake is shown meanwhile.

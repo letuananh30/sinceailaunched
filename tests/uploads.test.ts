@@ -1,7 +1,7 @@
 // Run with: npm test (also runs in the deploy workflow, so a bad upload stops the deploy)
 //
-// static/images/uploads and the images saved next to posts are served from the site's own origin. An SVG or
-// HTML file there could run script as the site (read what the site keeps in the browser, or pose as its pages),
+// static/images/uploads, the images saved next to posts and the photos of My Feed are served from the site's own
+// origin. An SVG or HTML file there could run script as the site (read what it keeps in the browser, or pose as its pages),
 // so only raster images are allowed, and each file's bytes must match its extension (an SVG renamed .png is caught).
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -10,6 +10,7 @@ import { test } from "node:test";
 
 const UPLOADS = "static/images/uploads";
 const POSTS = "src/content/posts";
+const FEED = "src/content/feed";
 
 const startsWith = (bytes: Uint8Array, signature: number[], offset = 0) =>
     signature.every((byte, i) => bytes[offset + i] === byte);
@@ -56,11 +57,24 @@ export const uploadProblem = (path: string, bytes: Uint8Array): string | null =>
 /** Next to a post, besides its Markdown, only images may sit. */
 const postAssets = () => filesIn(POSTS).filter((path) => extname(path).toLowerCase() !== ".md");
 
+const feedPhotos = () => filesIn(FEED).filter((path) => !path.endsWith("feed.yml"));
+
+/** Phones write where and when a photo was taken into its EXIF block (JPEG "Exif", WebP "EXIF", PNG "eXIf"). */
+export const hasExif = (bytes: Uint8Array) => /Exif\0\0|EXIF|eXIf/.test(Buffer.from(bytes).toString("latin1"));
+
 test("every uploaded file is a real raster image", () => {
-    const problems = [...filesIn(UPLOADS), ...postAssets()]
+    const problems = [...filesIn(UPLOADS), ...postAssets(), ...feedPhotos()]
         .map((path) => uploadProblem(path, new Uint8Array(readFileSync(path).subarray(0, 16))))
         .filter(Boolean);
     assert.deepEqual(problems, []);
+});
+
+test("no photo of My Feed carries EXIF data, which can hold the place it was taken", () => {
+    assert.deepEqual(
+        feedPhotos().filter((path) => hasExif(readFileSync(path))),
+        [],
+    );
+    assert.ok(hasExif(new Uint8Array([0xff, 0xd8, 0xff, 0xe1, 0, 0, ...ascii("Exif"), 0, 0])));
 });
 
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);

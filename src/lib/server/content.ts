@@ -10,7 +10,7 @@ import type { CategoryNode, ListItem, PostTranslation, Source, TocEntry } from "
 
 /* ---------- Schemas: a broken content file fails the build with a readable message ---------- */
 
-const labelSchema = z.object({ vi: z.string().min(1), en: z.string().min(1) });
+export const labelSchema = z.object({ vi: z.string().min(1), en: z.string().min(1) });
 const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "slug must be lowercase ASCII words joined by '-'");
 
 type RawCategory = { id: string; slug: string; label: Record<Locale, string>; children?: RawCategory[] };
@@ -25,10 +25,10 @@ const categorySchema: z.ZodType<RawCategory> = z.lazy(() =>
 const tagSchema = z.object({ id: slugSchema, label: labelSchema });
 
 /** Editors write empty optional fields as "" or null; treat both as absent. */
-const optional = <T extends z.ZodType>(schema: T) =>
+export const optional = <T extends z.ZodType>(schema: T) =>
     z.preprocess((v) => (v === "" || v === null ? undefined : v), schema.optional());
 
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "date must be YYYY-MM-DD");
+export const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "date must be YYYY-MM-DD");
 
 const sourceSchema = z.object({
     title: z.string().min(1),
@@ -67,11 +67,11 @@ const translationSchema = z.object({
 
 const MAX_CATEGORY_DEPTH = 3;
 
-const fail = (file: string, message: string): never => {
+export const fail = (file: string, message: string): never => {
     throw new Error(`[content] ${file}: ${message}`);
 };
 
-const parseWith = <T>(schema: z.ZodType<T>, value: unknown, file: string): T => {
+export const parseWith = <T>(schema: z.ZodType<T>, value: unknown, file: string): T => {
     const result = schema.safeParse(value);
     if (!result.success) {
         fail(file, result.error.issues.map((i) => `${i.path.join(".") || "(root)"}: ${i.message}`).join("; "));
