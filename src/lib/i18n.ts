@@ -46,6 +46,12 @@ const messages = {
     topics: { vi: "Chủ đề", en: "Topics" },
     seeAll: { vi: "Xem tất cả", en: "See all" },
     showMore: { vi: "Xem thêm {n} bài", en: "Show {n} more" },
+    feed: { vi: "My Feed", en: "My Feed" },
+    feedTitle: { vi: "Hoạt động của tôi", en: "My activity" },
+    feedIntro: {
+        vi: "Món ăn, góc quán, cây cỏ và bầu trời tôi chụp lại.",
+        en: "Food, cafés, plants and skies I took photos of.",
+    },
     home: { vi: "Trang chủ", en: "Home" },
     menu: { vi: "Menu", en: "Menu" },
     closeMenu: { vi: "Đóng menu", en: "Close menu" },

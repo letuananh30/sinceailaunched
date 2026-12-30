@@ -1,6 +1,6 @@
 import type { LayoutServerLoad } from "./$types";
 
-import { defaultLocale, type Locale } from "#lib/i18n.js";
+import { defaultLocale, type Locale, localize, t } from "#lib/i18n.js";
 import { categoryUrl, getCategoryTree } from "#lib/server/content.js";
 import type { CategoryNode, NavNode } from "#lib/types.js";
 
@@ -13,5 +13,6 @@ const toNav = (node: CategoryNode, lang: Locale): NavNode => ({
 
 export const load: LayoutServerLoad = ({ params }) => {
     const lang = (params.lang ?? defaultLocale) as Locale;
-    return { lang, nav: getCategoryTree().map((node) => toNav(node, lang)) };
+    const feed: NavNode = { id: "feed", label: t(lang, "feed"), url: localize(lang, "/feed/"), children: [] };
+    return { lang, nav: [...getCategoryTree().map((node) => toNav(node, lang)), feed] };
 };
